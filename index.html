@@ -329,6 +329,13 @@
     }
     .btn:hover { background: #1e2e4a; text-decoration: none; }
 
+    .btn.primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #38bdf8;
+      color: #fff;
+    }
+    .btn.primary:hover { background: linear-gradient(135deg, #0369a1, #1d4ed8); }
+
     /* Table */
     .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--card); }
     table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
@@ -338,45 +345,122 @@
     .ok { color: var(--emerald); font-weight: 600; }
     .alt { color: var(--violet); font-weight: 600; }
 
-    /* Lightbox */
+    /* Fullscreen Multi-Touch Pinch-Zoom Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
-      z-index: 999;
-      background: rgba(3, 5, 10, 0.94);
+      width: 100vw;
+      height: 100dvh;
+      z-index: 9999;
+      background: rgba(2, 4, 10, 0.97);
       display: none;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      user-select: none;
     }
     .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: 96vw;
-      max-height: 86vh;
-      object-fit: contain;
-      border-radius: 8px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
-    }
-    .lightbox-bar {
-      margin-top: 12px;
+    .lb-topbar {
       display: flex;
-      gap: 16px;
+      flex-wrap: wrap;
       align-items: center;
-      color: #cbd5e1;
-      font-size: 0.9rem;
+      justify-content: space-between;
+      gap: 8px;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      background: rgba(11, 16, 28, 0.92);
+      border-bottom: 1px solid #1e293b;
+      z-index: 2;
     }
-    .lightbox-close {
-      position: fixed;
-      top: 18px;
-      right: 22px;
-      background: #1e293b;
-      color: #fff;
-      border: 1px solid #334155;
+    .lb-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 220px;
+    }
+    #lb-cap {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #lb-zoom-pct {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #172338;
+      border: 1px solid #2b3f60;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .lb-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .lb-btn {
+      min-height: 38px;
+      padding: 6px 12px;
       border-radius: 8px;
-      padding: 7px 14px;
+      background: #172338;
+      border: 1px solid #2b3f60;
+      color: #e2e8f0;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      text-decoration: none;
+    }
+    .lb-btn:hover { background: #1e2e4a; color: #fff; text-decoration: none; }
+    .lb-btn.accent { background: #0369a1; border-color: #38bdf8; color: #fff; }
+    .lb-btn.close { background: #291822; border-color: #7f1d1d; color: #fecaca; }
+    .lb-viewport {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      touch-action: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+    }
+    .lb-viewport.dragging { cursor: grabbing; }
+    .lb-viewport img {
+      max-width: 98vw;
+      max-height: 100%;
+      object-fit: contain;
+      transform-origin: center center;
+      will-change: transform;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .lb-hint {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #94a3b8;
+      padding: 6px 12px calc(8px + env(safe-area-inset-bottom));
+      background: rgba(11, 16, 28, 0.88);
+      border-top: 1px solid #1e293b;
+    }
+    .zoom-wrap { position: relative; overflow: hidden; }
+    .zoom-badge {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: rgba(7, 10, 18, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #f8fafc;
+      font-size: 0.75rem;
+      font-weight: 600;
+      pointer-events: none;
     }
     footer {
       margin-top: 56px;
@@ -451,8 +535,9 @@
             <div style="font-size:0.82rem;color:var(--muted);">2880×2160 • 6-epoch charcoal starfield + Hyderabad skyline • Meteor #1 traces 0.01° to Castor/Geminid radiant; #2–#5 show honest sporadic paths</div>
           </div>
           <div class="btn-row">
-            <a class="btn" href="assets/images/geminids_radiant_illustration_lines.jpg" target="_blank">Open With Lines</a>
-            <a class="btn" href="assets/images/geminids_radiant_illustration_clean.jpg" target="_blank">Open Clean</a>
+            <button class="btn primary" onclick="openLightbox('assets/images/geminids_radiant_illustration_lines.jpg', 'Editorial Dark Geminid Radiant Illustration (With Lines)', { altSrc: 'assets/images/geminids_radiant_illustration_clean.jpg', altCap: 'Editorial Dark Geminid Radiant Illustration (Clean)', labelA: 'With Lines', labelB: 'Clean' })">⛶ Fullscreen / Pinch Zoom</button>
+            <a class="btn" href="assets/images/geminids_radiant_illustration_lines.jpg" target="_blank">With Lines ↗</a>
+            <a class="btn" href="assets/images/geminids_radiant_illustration_clean.jpg" target="_blank">Clean ↗</a>
           </div>
         </div>
         <div class="compare-stage" data-compare>
@@ -474,8 +559,9 @@
             <div style="font-size:0.82rem;color:var(--muted);">3000×1800 • Spanning 130° (Gemini → Leo → Corvus → Virgo → Boötes) • All 5 meteors warped to J2000 sky coordinates</div>
           </div>
           <div class="btn-row">
-            <a class="btn" href="assets/images/meteor_radiant_composite_labeled.jpg" target="_blank">Open Labeled</a>
-            <a class="btn" href="assets/images/meteor_radiant_composite_clean.jpg" target="_blank">Open Clean</a>
+            <button class="btn primary" onclick="openLightbox('assets/images/meteor_radiant_composite_labeled.jpg', 'APOD Wide Radiant Composite (Labeled)', { altSrc: 'assets/images/meteor_radiant_composite_clean.jpg', altCap: 'APOD Wide Radiant Composite (Clean)', labelA: 'Labeled', labelB: 'Clean' })">⛶ Fullscreen / Pinch Zoom</button>
+            <a class="btn" href="assets/images/meteor_radiant_composite_labeled.jpg" target="_blank">Labeled ↗</a>
+            <a class="btn" href="assets/images/meteor_radiant_composite_clean.jpg" target="_blank">Clean ↗</a>
           </div>
         </div>
         <div class="compare-stage" data-compare>
@@ -497,8 +583,9 @@
             <div style="font-size:0.82rem;color:var(--muted);">3072×2048 • 22 chronological 8°-slanted moments bridging dark starry night, blue hour, and golden sunrise</div>
           </div>
           <div class="btn-row">
-            <a class="btn" href="assets/images/timeslice_feathered.jpg" target="_blank">Open Feathered</a>
-            <a class="btn" href="assets/images/timeslice_crisp.jpg" target="_blank">Open Crisp</a>
+            <button class="btn primary" onclick="openLightbox('assets/images/timeslice_crisp.jpg', 'Night-to-Sunrise Time-Slice (24h IST • Crisp)', { altSrc: 'assets/images/timeslice_feathered.jpg', altCap: 'Night-to-Sunrise Time-Slice (24h IST • Feathered)', labelA: 'Crisp 24h', labelB: 'Feathered 24h' })">⛶ Fullscreen / Pinch Zoom</button>
+            <a class="btn" href="assets/images/timeslice_feathered.jpg" target="_blank">Feathered ↗</a>
+            <a class="btn" href="assets/images/timeslice_crisp.jpg" target="_blank">Crisp ↗</a>
           </div>
         </div>
         <div class="compare-stage" data-compare>
@@ -518,11 +605,17 @@
       <h2>Completed 7.3-Hour Star-Trail Still</h2>
       <p class="sec-note">1,541 dark-night frames (22:26 → 05:47 IST) accumulated via background-subtracted starlight, stretched with arcsinh + 1.30× saturation, and blended seamlessly behind the Hyderabad skyline.</p>
       <div class="card">
-        <img class="zoomable" src="assets/images/startrail_photo.jpg" data-caption="Completed 7.3-Hour Star Trail Photo (2048×1366, JPEG q=92)" alt="Completed Star Trail Photo" loading="lazy" />
+        <div class="zoom-wrap">
+          <img class="zoomable" src="assets/images/startrail_photo.jpg" data-caption="Completed 7.3-Hour Star Trail Photo (2048×1366)" alt="Completed Star Trail Photo" loading="lazy" />
+          <span class="zoom-badge">⛶ Tap to Pinch-Zoom</span>
+        </div>
         <div class="card-body">
           <div class="card-meta">
             <span>2048×1366 • 1,541 Dark-Night Frames • Feathered 68px Skyline Mask</span>
-            <a href="assets/images/startrail_photo.jpg" target="_blank">Open Full Image ↗</a>
+            <div class="btn-row" style="margin-top:0;">
+              <button class="btn primary" onclick="openLightbox('assets/images/startrail_photo.jpg', 'Completed 7.3-Hour Star Trail Photo (2048×1366)')">⛶ Fullscreen / Zoom</button>
+              <a class="btn" href="assets/images/startrail_photo.jpg" target="_blank">Raw ↗</a>
+            </div>
           </div>
         </div>
       </div>
@@ -555,14 +648,27 @@
     </footer>
   </div>
 
-  <!-- Lightbox Modal -->
+  <!-- Fullscreen Multi-Touch Pinch-Zoom Lightbox Modal -->
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
-    <button class="lightbox-close" onclick="closeLightbox()">Close ✕</button>
-    <img id="lb-img" src="" alt="" />
-    <div class="lightbox-bar">
-      <span id="lb-cap"></span>
-      <a id="lb-link" href="#" target="_blank">Open Original ↗</a>
+    <div class="lb-topbar">
+      <div class="lb-title-wrap">
+        <span id="lb-cap"></span>
+        <span id="lb-zoom-pct">100%</span>
+      </div>
+      <div class="lb-controls">
+        <button class="lb-btn" id="lb-toggle-btn" style="display:none;" onclick="toggleLightboxTwin()"></button>
+        <button class="lb-btn" onclick="stepZoom(-0.6)" aria-label="Zoom out">−</button>
+        <button class="lb-btn" onclick="resetZoom()">1×</button>
+        <button class="lb-btn" onclick="stepZoom(0.6)" aria-label="Zoom in">+</button>
+        <button class="lb-btn accent" id="lb-fs-btn" onclick="toggleBrowserFullscreen()">⛶ Fullscreen</button>
+        <a class="lb-btn" id="lb-link" href="#" target="_blank">Raw ↗</a>
+        <button class="lb-btn close" onclick="closeLightbox()">✕ Close</button>
+      </div>
     </div>
+    <div id="lb-viewport" class="lb-viewport">
+      <img id="lb-img" src="" alt="" draggable="false" />
+    </div>
+    <div class="lb-hint">Pinch or scroll to zoom • Drag to pan • Double-tap to zoom in/out</div>
   </div>
 
   <script>
@@ -762,13 +868,16 @@
       const grid = document.getElementById("meteors-grid");
       grid.innerHTML = METEORS.map(m => `
         <article class="card">
-          <img class="zoomable" src="${m.preview}" data-caption="${m.title} — ${m.time}" alt="${m.title}" loading="lazy" />
+          <div class="zoom-wrap">
+            <img class="zoomable" src="${m.preview}" data-caption="${m.title} — ${m.time}" data-alt-src="${m.crop}" data-alt-cap="${m.title} — 4-Panel Proof [t-1 | t | t+1 | 15x Diff]" data-label-a="Full Frame" data-label-b="4-Panel Proof" alt="${m.title}" loading="lazy" />
+            <span class="zoom-badge">⛶ Tap to Zoom</span>
+          </div>
           <div class="card-body">
             <h3 class="card-title">${m.title}</h3>
             <p class="card-desc">${m.time}<br />${m.sky}</p>
             <div class="btn-row">
-              <button class="btn" onclick="openLightbox('${m.preview}', '${m.title} — Annotated Full Frame')">Annotated Frame</button>
-              <button class="btn" onclick="openLightbox('${m.crop}', '${m.title} — 4-Panel Proof [t-1 | t | t+1 | 15x Diff]')">4-Panel Diff Proof</button>
+              <button class="btn primary" onclick="openLightbox('${m.preview}', '${m.title} — Annotated Full Frame', { altSrc: '${m.crop}', altCap: '${m.title} — 4-Panel Proof', labelA: 'Full Frame', labelB: '4-Panel Proof' })">⛶ Zoom Frame</button>
+              <button class="btn" onclick="openLightbox('${m.crop}', '${m.title} — 4-Panel Proof', { altSrc: '${m.preview}', altCap: '${m.title} — Annotated Full Frame', labelA: '4-Panel Proof', labelB: 'Full Frame' })">4-Panel Proof</button>
             </div>
           </div>
         </article>
@@ -831,21 +940,219 @@
     }
 
     const lb = document.getElementById("lightbox");
+    const lbViewport = document.getElementById("lb-viewport");
     const lbImg = document.getElementById("lb-img");
     const lbCap = document.getElementById("lb-cap");
     const lbLink = document.getElementById("lb-link");
-    function openLightbox(src, cap) {
-      lbImg.src = src;
-      lbCap.textContent = cap || "";
-      lbLink.href = src;
-      lb.classList.add("open");
+    const lbZoomPct = document.getElementById("lb-zoom-pct");
+    const lbToggleBtn = document.getElementById("lb-toggle-btn");
+    const lbFsBtn = document.getElementById("lb-fs-btn");
+
+    if (!(lb.requestFullscreen || lb.webkitRequestFullscreen)) {
+      lbFsBtn.style.display = "none";
     }
-    function closeLightbox() { lb.classList.remove("open"); }
-    lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
+
+    const vz = {
+      scale: 1, tx: 0, ty: 0,
+      pointers: new Map(),
+      dragLast: null,
+      movedPx: 0,
+      pinchStartDist: 0, pinchStartScale: 1, pinchAnchor: { x: 0, y: 0 },
+      lastTap: 0,
+      twin: null, showingAlt: false,
+      mainSrc: "", mainCap: ""
+    };
+
+    function clampPan(s, x, y) {
+      if (s <= 1.01) return { x: 0, y: 0 };
+      const bw = lbImg.offsetWidth || 1;
+      const bh = lbImg.offsetHeight || 1;
+      const maxX = Math.max(0, (bw * s - lbViewport.clientWidth) * 0.5);
+      const maxY = Math.max(0, (bh * s - lbViewport.clientHeight) * 0.5);
+      return {
+        x: Math.max(-maxX, Math.min(maxX, x)),
+        y: Math.max(-maxY, Math.min(maxY, y))
+      };
+    }
+
+    function applyTransform() {
+      const clamped = clampPan(vz.scale, vz.tx, vz.ty);
+      vz.tx = clamped.x;
+      vz.ty = clamped.y;
+      lbImg.style.transform = `translate3d(${vz.tx.toFixed(1)}px, ${vz.ty.toFixed(1)}px, 0) scale(${vz.scale.toFixed(3)})`;
+      lbZoomPct.textContent = Math.round(vz.scale * 100) + "%";
+    }
+
+    function zoomAt(targetScale, clientX, clientY) {
+      const newS = Math.max(1.0, Math.min(6.0, targetScale));
+      const vr = lbViewport.getBoundingClientRect();
+      const cx = clientX - (vr.left + vr.width * 0.5);
+      const cy = clientY - (vr.top + vr.height * 0.5);
+      const ratio = newS / vz.scale;
+      vz.tx = cx - (cx - vz.tx) * ratio;
+      vz.ty = cy - (cy - vz.ty) * ratio;
+      vz.scale = newS;
+      applyTransform();
+    }
+
+    function stepZoom(delta) {
+      const vr = lbViewport.getBoundingClientRect();
+      zoomAt(vz.scale + delta, vr.left + vr.width * 0.5, vr.top + vr.height * 0.5);
+    }
+
+    function resetZoom() {
+      vz.scale = 1;
+      vz.tx = 0;
+      vz.ty = 0;
+      applyTransform();
+    }
+
+    function toggleBrowserFullscreen() {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      } else if (lb.requestFullscreen) {
+        lb.requestFullscreen().catch(() => {});
+      } else if (lb.webkitRequestFullscreen) {
+        lb.webkitRequestFullscreen();
+      }
+    }
+
+    function updateToggleButton() {
+      if (!vz.twin || !vz.twin.altSrc) {
+        lbToggleBtn.style.display = "none";
+        return;
+      }
+      lbToggleBtn.style.display = "inline-flex";
+      lbToggleBtn.textContent = vz.showingAlt
+        ? `Show ${vz.twin.labelA || "Primary"}`
+        : `Show ${vz.twin.labelB || "Alternate"}`;
+    }
+
+    function toggleLightboxTwin() {
+      if (!vz.twin || !vz.twin.altSrc) return;
+      vz.showingAlt = !vz.showingAlt;
+      const src = vz.showingAlt ? vz.twin.altSrc : vz.mainSrc;
+      const cap = vz.showingAlt ? (vz.twin.altCap || vz.mainCap) : vz.mainCap;
+      lbImg.src = src;
+      lbCap.textContent = cap;
+      lbLink.href = src;
+      updateToggleButton();
+    }
+
+    function openLightbox(src, cap, opts) {
+      vz.mainSrc = src;
+      vz.mainCap = cap || "";
+      vz.twin = opts && opts.altSrc ? opts : null;
+      vz.showingAlt = false;
+      vz.pointers.clear();
+      lbImg.src = src;
+      lbCap.textContent = vz.mainCap;
+      lbLink.href = src;
+      updateToggleButton();
+      resetZoom();
+      lb.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      if (document.fullscreenElement || document.webkitFullscreenElement) {
+        try { (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (_) {}
+      }
+      lb.classList.remove("open");
+      document.body.style.overflow = "";
+      vz.pointers.clear();
+    }
+
+    function twoPts() {
+      const arr = Array.from(vz.pointers.values());
+      const dx = arr[1].x - arr[0].x;
+      const dy = arr[1].y - arr[0].y;
+      const vr = lbViewport.getBoundingClientRect();
+      const mx = 0.5 * (arr[0].x + arr[1].x) - (vr.left + vr.width * 0.5);
+      const my = 0.5 * (arr[0].y + arr[1].y) - (vr.top + vr.height * 0.5);
+      return { dist: Math.max(1, Math.hypot(dx, dy)), mid: { x: mx, y: my } };
+    }
+
+    lbViewport.addEventListener("pointerdown", e => {
+      e.preventDefault();
+      lbViewport.setPointerCapture(e.pointerId);
+      vz.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (vz.pointers.size === 1) {
+        vz.dragLast = { x: e.clientX, y: e.clientY };
+        vz.movedPx = 0;
+        lbViewport.classList.add("dragging");
+      } else if (vz.pointers.size === 2) {
+        const p = twoPts();
+        vz.pinchStartDist = p.dist;
+        vz.pinchStartScale = vz.scale;
+        vz.pinchAnchor = { x: (p.mid.x - vz.tx) / vz.scale, y: (p.mid.y - vz.ty) / vz.scale };
+      }
+    });
+
+    lbViewport.addEventListener("pointermove", e => {
+      if (!vz.pointers.has(e.pointerId)) return;
+      vz.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (vz.pointers.size === 2) {
+        const p = twoPts();
+        const newS = Math.max(1.0, Math.min(6.0, vz.pinchStartScale * (p.dist / vz.pinchStartDist)));
+        vz.scale = newS;
+        vz.tx = p.mid.x - vz.pinchAnchor.x * newS;
+        vz.ty = p.mid.y - vz.pinchAnchor.y * newS;
+        vz.movedPx = 999;
+        applyTransform();
+      } else if (vz.pointers.size === 1 && vz.dragLast) {
+        const dx = e.clientX - vz.dragLast.x;
+        const dy = e.clientY - vz.dragLast.y;
+        vz.movedPx += Math.hypot(dx, dy);
+        vz.dragLast = { x: e.clientX, y: e.clientY };
+        if (vz.scale > 1.01) {
+          vz.tx += dx;
+          vz.ty += dy;
+          applyTransform();
+        }
+      }
+    });
+
+    function endPointer(e) {
+      const wasSingleTap = vz.pointers.size === 1 && vz.movedPx < 10;
+      vz.pointers.delete(e.pointerId);
+      if (vz.pointers.size === 1) {
+        const rem = Array.from(vz.pointers.values())[0];
+        vz.dragLast = { x: rem.x, y: rem.y };
+      } else if (vz.pointers.size === 0) {
+        vz.dragLast = null;
+        lbViewport.classList.remove("dragging");
+        if (wasSingleTap) {
+          const now = Date.now();
+          if (now - vz.lastTap < 300) {
+            zoomAt(vz.scale > 1.4 ? 1.0 : 2.8, e.clientX, e.clientY);
+            vz.lastTap = 0;
+          } else {
+            vz.lastTap = now;
+          }
+        }
+      }
+    }
+    lbViewport.addEventListener("pointerup", endPointer);
+    lbViewport.addEventListener("pointercancel", endPointer);
+
+    lbViewport.addEventListener("wheel", e => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.15 : 0.87;
+      zoomAt(vz.scale * factor, e.clientX, e.clientY);
+    }, { passive: false });
+
+    lbImg.addEventListener("load", () => applyTransform());
+    window.addEventListener("resize", () => { if (lb.classList.contains("open")) applyTransform(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
     document.addEventListener("click", e => {
       if (e.target.classList.contains("zoomable")) {
-        openLightbox(e.target.getAttribute("src"), e.target.getAttribute("data-caption") || e.target.alt);
+        const ds = e.target.dataset;
+        openLightbox(
+          e.target.getAttribute("src"),
+          ds.caption || e.target.alt,
+          ds.altSrc ? { altSrc: ds.altSrc, altCap: ds.altCap, labelA: ds.labelA, labelB: ds.labelB } : null
+        );
       }
     });
 
