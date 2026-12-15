@@ -584,42 +584,144 @@
       return null;
     }
 
-    async function loadVideos() {
+    const DEFAULT_VIDEOS = {
+      "videos": [
+        {
+          "id": "labeled-sunrise",
+          "title": "Labeled Night-to-Sunrise Over Hyderabad",
+          "subtitle": "Choreographed constellations, auto-snapped planets, aircraft reticles, J2-matched satellites, and graded 3:2 sunrise stitch.",
+          "duration": "1:23",
+          "resolution": "2048×1366 • 30 fps",
+          "poster": "assets/posters/poster_labeled_sunrise.jpg",
+          "aspect": "3/2",
+          "youtube_url": "https://youtu.be/MQvehb8bVwQ"
+        },
+        {
+          "id": "labeled-night",
+          "title": "Choreographed Labeled Night Sky",
+          "subtitle": "Non-crowded Gemini, Leo, Corvus, Virgo & Boötes overlays, bright stars, planets, aircraft, pre-dawn satellites, and 5 meteor highlights.",
+          "duration": "0:54",
+          "resolution": "2048×1366 • 30 fps",
+          "poster": "assets/posters/poster_labeled_night.jpg",
+          "aspect": "3/2",
+          "youtube_url": "https://youtu.be/cuUbIN0OzPs"
+        },
+        {
+          "id": "comet-trails",
+          "title": "Comet-Mode Fading Star Trails",
+          "subtitle": "Exponentially decaying glowing star trails (~35–45 min comet tails) across 7.3 hours of dark astronomical night.",
+          "duration": "0:52",
+          "resolution": "2048×1366 • 30 fps",
+          "poster": "assets/posters/poster_comet.jpg",
+          "aspect": "3/2",
+          "youtube_url": "https://youtu.be/SuJp5a0Xmfo"
+        },
+        {
+          "id": "startrail-build",
+          "title": "Cumulative Star-Trail Animation",
+          "subtitle": "1,541 background-subtracted dark-night frames accumulated arc-by-arc over a 16-frame clean skyline base.",
+          "duration": "0:54",
+          "resolution": "2048×1366 • 30 fps",
+          "poster": "assets/posters/poster_startrail_video.jpg",
+          "aspect": "3/2",
+          "youtube_url": "https://youtu.be/6y_kevwrH0Q"
+        },
+        {
+          "id": "timelapse-clean",
+          "title": "Clean Exposure-Equalized Night Timelapse",
+          "subtitle": "1,617 rock-steady frames (22:26 → 06:08 IST) with Auto-ISO flicker suppression and subtle local high-pass star pop.",
+          "duration": "0:54",
+          "resolution": "2048×1366 • 30 fps",
+          "poster": "assets/posters/poster_timelapse_clean.jpg",
+          "aspect": "3/2",
+          "youtube_url": "https://youtu.be/Jy0glaN4SXo"
+        },
+        {
+          "id": "sunrise-3x2",
+          "title": "Graded Golden Sunrise Over Hyderabad",
+          "subtitle": "Deflickered 3:2 crop of 4K sunrise footage framing both the western tower skyline and the rising sun (06:26 → 07:03 IST).",
+          "duration": "0:30",
+          "resolution": "2048×1366 • 30 fps",
+          "poster": "assets/posters/poster_sunrise.jpg",
+          "aspect": "3/2",
+          "youtube_url": "https://youtu.be/go_zcI4l47M"
+        },
+        {
+          "id": "reel-9x16",
+          "title": "9:16 Vertical Reel — Night to Sunrise #Shorts",
+          "subtitle": "Ken Burns horizontal sky pan from Gemini to Venus + sunrise crossfade + 2.5s star-trail finale inside safe zones.",
+          "duration": "0:52",
+          "resolution": "1080×1920 • 30 fps",
+          "poster": "assets/posters/poster_reel_9x16.jpg",
+          "aspect": "9/16",
+          "youtube_url": "https://youtube.com/shorts/ijj6IJMLvMY"
+        },
+        {
+          "id": "meteor-freeze",
+          "title": "Meteor Freeze-Frame + Magnified Insets",
+          "subtitle": "All 5 confirmed Canon 600D meteors slowed & frozen with 500×500 background-cleaned insets plus labeled sky.",
+          "duration": "1:09",
+          "resolution": "2160×1440 • 30 fps",
+          "poster": "assets/posters/poster_meteor_freeze.jpg",
+          "aspect": "3/2",
+          "youtube_url": "https://youtu.be/5cOKqW0KrWA"
+        }
+      ]
+    };
+
+    const DEFAULT_SATELLITES = {
+      "tracks": [
+        { "file": "IMG_3106.JPG", "timestamp": "2026-12-14 04:02:26 IST", "alt_deg": 7.57, "az_deg": 105.65, "tle_match": { "winner": { "name": "QIANFAN-170", "norad_id": "69387", "sep_deg": 1.356 } }, "assigned_label": "Satellite: QIANFAN-170" },
+        { "file": "IMG_3132.JPG", "timestamp": "2026-12-14 04:09:52 IST", "alt_deg": 9.35, "az_deg": 106.36, "tle_match": { "winner": { "name": "ONEWEB-0068", "norad_id": "45446", "sep_deg": 1.976 } }, "assigned_label": "Satellite: ONEWEB-0068" },
+        { "file": "IMG_3138.JPG", "timestamp": "2026-12-14 04:11:35 IST", "alt_deg": 11.18, "az_deg": 106.87, "tle_match": { "winner": null, "best_candidates": [{ "name": "STARLINK-30267", "sep_deg": 3.786 }] }, "assigned_label": "Starlink Flare" },
+        { "file": "IMG_3152.JPG", "timestamp": "2026-12-14 04:15:36 IST", "alt_deg": 11.0, "az_deg": 106.55, "tle_match": { "winner": { "name": "ONEWEB-0015", "norad_id": "61594", "sep_deg": 1.801 } }, "assigned_label": "Satellite: ONEWEB-0015" },
+        { "file": "IMG_3172.JPG", "timestamp": "2026-12-14 04:21:19 IST", "alt_deg": 12.71, "az_deg": 106.4, "tle_match": { "winner": null, "best_candidates": [{ "name": "YAOGAN-30 10A", "sep_deg": 3.258 }] }, "assigned_label": "Starlink Flare" },
+        { "file": "IMG_3223.JPG", "timestamp": "2026-12-14 04:35:54 IST", "alt_deg": 9.55, "az_deg": 107.33, "tle_match": { "winner": { "name": "HULIANWANG DIGUI-143", "norad_id": "67441", "sep_deg": 1.79 } }, "assigned_label": "Satellite: HULIANWANG DIGUI-143" }
+      ]
+    };
+
+    function renderVideos(data) {
       const grid = document.getElementById("videos-grid");
-      try {
-        const res = await fetch("videos.json");
-        const data = await res.json();
-        grid.innerHTML = data.videos.map(v => {
-          const ytId = extractYouTubeId(v.youtube_url);
-          const isVertical = v.aspect === "9/16";
-          const ratioClass = isVertical ? "ratio-9-16" : "ratio-3-2";
-          let mediaHtml = "";
-          if (ytId) {
-            mediaHtml = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
-          } else {
-            mediaHtml = `
-              <img src="${v.poster}" alt="${v.title}" loading="lazy" />
-              <div class="play-hint"></div>
-              <span class="yt-badge">YouTube upload pending</span>
-            `;
-          }
-          const boxHtml = `<div class="media-box ${ratioClass}">${mediaHtml}</div>`;
-          return `
-            <article class="card">
-              ${isVertical ? `<div class="reel-wrap">${boxHtml}</div>` : boxHtml}
-              <div class="card-body">
-                <h3 class="card-title">${v.title}</h3>
-                <p class="card-desc">${v.subtitle}</p>
-                <div class="card-meta">
-                  <span>${v.resolution}</span>
-                  <span>${v.duration}</span>
-                </div>
-              </div>
-            </article>
+      grid.innerHTML = data.videos.map(v => {
+        const ytId = extractYouTubeId(v.youtube_url);
+        const isVertical = v.aspect === "9/16";
+        const ratioClass = isVertical ? "ratio-9-16" : "ratio-3-2";
+        let mediaHtml = "";
+        if (ytId) {
+          mediaHtml = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+        } else {
+          mediaHtml = `
+            <img src="${v.poster}" alt="${v.title}" loading="lazy" />
+            <div class="play-hint"></div>
+            <span class="yt-badge">YouTube upload pending</span>
           `;
-        }).join("");
-      } catch (err) {
-        grid.innerHTML = `<p style="color:#f87171;">Failed to load videos.json</p>`;
+        }
+        const boxHtml = `<div class="media-box ${ratioClass}">${mediaHtml}</div>`;
+        return `
+          <article class="card">
+            ${isVertical ? `<div class="reel-wrap">${boxHtml}</div>` : boxHtml}
+            <div class="card-body">
+              <h3 class="card-title">${v.title}</h3>
+              <p class="card-desc">${v.subtitle}</p>
+              <div class="card-meta">
+                <span>${v.resolution}</span>
+                <span>${v.duration}</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    async function loadVideos() {
+      renderVideos(DEFAULT_VIDEOS);
+      try {
+        const res = await fetch("./videos.json", { cache: "no-cache" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.videos)) renderVideos(data);
+      } catch (_) {
+        // Fallback already rendered inline
       }
     }
 
@@ -673,28 +775,34 @@
       `).join("");
     }
 
-    async function loadSatellites() {
+    function renderSatellites(data) {
       const tbody = document.getElementById("sat-tbody");
+      tbody.innerHTML = data.tracks.map(t => {
+        const w = t.tle_match && t.tle_match.winner;
+        const best = t.tle_match && t.tle_match.best_candidates && t.tle_match.best_candidates[0];
+        return `
+          <tr>
+            <td><code>${t.file}</code></td>
+            <td>${t.timestamp.replace("2026-12-14 ", "")}</td>
+            <td>${t.alt_deg}° / ${t.az_deg}°</td>
+            <td class="${w ? "ok" : "alt"}">${w ? w.name : `Unmatched &lt;2.0° (nearest ${best ? best.name : "—"})`}</td>
+            <td>${w ? w.norad_id : "—"}</td>
+            <td>${w ? `${w.sep_deg}° (sunlit)` : (best ? `${best.sep_deg}°` : "—")}</td>
+            <td><strong>${t.assigned_label}</strong></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function loadSatellites() {
+      renderSatellites(DEFAULT_SATELLITES);
       try {
-        const res = await fetch("data/satellite_id_report.json");
+        const res = await fetch("./data/satellite_id_report.json", { cache: "no-cache" });
+        if (!res.ok) return;
         const data = await res.json();
-        tbody.innerHTML = data.tracks.map(t => {
-          const w = t.tle_match && t.tle_match.winner;
-          const best = t.tle_match && t.tle_match.best_candidates && t.tle_match.best_candidates[0];
-          return `
-            <tr>
-              <td><code>${t.file}</code></td>
-              <td>${t.timestamp.replace("2026-12-14 ", "")}</td>
-              <td>${t.alt_deg}° / ${t.az_deg}°</td>
-              <td class="${w ? "ok" : "alt"}">${w ? w.name : `Unmatched &lt;2.0° (nearest ${best ? best.name : "—"})`}</td>
-              <td>${w ? w.norad_id : "—"}</td>
-              <td>${w ? `${w.sep_deg}° (sunlit)` : (best ? `${best.sep_deg}°` : "—")}</td>
-              <td><strong>${t.assigned_label}</strong></td>
-            </tr>
-          `;
-        }).join("");
-      } catch (err) {
-        tbody.innerHTML = `<tr><td colspan="7">Could not load satellite_id_report.json</td></tr>`;
+        if (data && Array.isArray(data.tracks)) renderSatellites(data);
+      } catch (_) {
+        // Fallback already rendered inline
       }
     }
 
