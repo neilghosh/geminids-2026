@@ -1,0 +1,277 @@
+{
+  "satellites_checked": 6,
+  "tracks": [
+    {
+      "file": "IMG_3106.JPG",
+      "timestamp": "2026-12-14 04:02:26 IST",
+      "alt_deg": 7.57,
+      "az_deg": 105.65,
+      "tle_match": {
+        "matched": true,
+        "winner": {
+          "name": "QIANFAN-170",
+          "norad_id": "69387",
+          "mm_rev_day": 13.51,
+          "sep_deg": 1.356,
+          "alt_deg": 6.61,
+          "az_deg": 106.61,
+          "sunlit": true
+        },
+        "best_candidates": [
+          {
+            "name": "QIANFAN-170",
+            "norad_id": "69387",
+            "mm_rev_day": 13.51,
+            "sep_deg": 1.356,
+            "alt_deg": 6.61,
+            "az_deg": 106.61,
+            "sunlit": true
+          },
+          {
+            "name": "HEAD-3A",
+            "norad_id": "57626",
+            "mm_rev_day": 14.609,
+            "sep_deg": 1.643,
+            "alt_deg": 6.29,
+            "az_deg": 106.68,
+            "sunlit": true
+          },
+          {
+            "name": "PATHFINDER 1",
+            "norad_id": "41787",
+            "mm_rev_day": 14.679,
+            "sep_deg": 3.969,
+            "alt_deg": 3.6,
+            "az_deg": 105.75,
+            "sunlit": true
+          }
+        ]
+      },
+      "assigned_label": "Satellite: QIANFAN-170"
+    },
+    {
+      "file": "IMG_3132.JPG",
+      "timestamp": "2026-12-14 04:09:52 IST",
+      "alt_deg": 9.35,
+      "az_deg": 106.36,
+      "tle_match": {
+        "matched": true,
+        "winner": {
+          "name": "ONEWEB-0068",
+          "norad_id": "45446",
+          "mm_rev_day": 13.114,
+          "sep_deg": 1.976,
+          "alt_deg": 9.69,
+          "az_deg": 104.39,
+          "sunlit": true
+        },
+        "best_candidates": [
+          {
+            "name": "ONEWEB-0068",
+            "norad_id": "45446",
+            "mm_rev_day": 13.114,
+            "sep_deg": 1.976,
+            "alt_deg": 9.69,
+            "az_deg": 104.39,
+            "sunlit": true
+          },
+          {
+            "name": "HULIANWANG DIGUI-167",
+            "norad_id": "68659",
+            "mm_rev_day": 13.244,
+            "sep_deg": 2.483,
+            "alt_deg": 11.79,
+            "az_deg": 106.85,
+            "sunlit": true
+          },
+          {
+            "name": "STARLINK-6163",
+            "norad_id": "57128",
+            "mm_rev_day": 15.276,
+            "sep_deg": 3.757,
+            "alt_deg": 5.63,
+            "az_deg": 106.86,
+            "sunlit": true
+          }
+        ]
+      },
+      "assigned_label": "Satellite: ONEWEB-0068"
+    },
+    {
+      "file": "IMG_3138.JPG",
+      "timestamp": "2026-12-14 04:11:35 IST",
+      "alt_deg": 11.18,
+      "az_deg": 106.87,
+      "tle_match": {
+        "matched": false,
+        "winner": null,
+        "best_candidates": [
+          {
+            "name": "STARLINK-30267",
+            "norad_id": "57663",
+            "mm_rev_day": 15.344,
+            "sep_deg": 3.786,
+            "alt_deg": 7.66,
+            "az_deg": 108.28,
+            "sunlit": true
+          },
+          {
+            "name": "STARLINK-6131",
+            "norad_id": "57107",
+            "mm_rev_day": 15.276,
+            "sep_deg": 5.031,
+            "alt_deg": 6.25,
+            "az_deg": 107.87,
+            "sunlit": true
+          },
+          {
+            "name": "QIANFAN-204",
+            "norad_id": "69803",
+            "mm_rev_day": 13.51,
+            "sep_deg": 5.347,
+            "alt_deg": 9.89,
+            "az_deg": 112.15,
+            "sunlit": true
+          }
+        ]
+      },
+      "assigned_label": "Starlink Flare"
+    },
+    {
+      "file": "IMG_3152.JPG",
+      "timestamp": "2026-12-14 04:15:36 IST",
+      "alt_deg": 11.0,
+      "az_deg": 106.55,
+      "tle_match": {
+        "matched": true,
+        "winner": {
+          "name": "ONEWEB-0015",
+          "norad_id": "61594",
+          "mm_rev_day": 13.114,
+          "sep_deg": 1.801,
+          "alt_deg": 10.71,
+          "az_deg": 108.36,
+          "sunlit": true
+        },
+        "best_candidates": [
+          {
+            "name": "ONEWEB-0015",
+            "norad_id": "61594",
+            "mm_rev_day": 13.114,
+            "sep_deg": 1.801,
+            "alt_deg": 10.71,
+            "az_deg": 108.36,
+            "sunlit": true
+          },
+          {
+            "name": "STARLINK-6172",
+            "norad_id": "57130",
+            "mm_rev_day": 15.276,
+            "sep_deg": 3.958,
+            "alt_deg": 7.09,
+            "az_deg": 107.17,
+            "sunlit": true
+          },
+          {
+            "name": "STARLINK-32641",
+            "norad_id": "62236",
+            "mm_rev_day": 15.344,
+            "sep_deg": 6.185,
+            "alt_deg": 5.63,
+            "az_deg": 109.64,
+            "sunlit": true
+          }
+        ]
+      },
+      "assigned_label": "Satellite: ONEWEB-0015"
+    },
+    {
+      "file": "IMG_3172.JPG",
+      "timestamp": "2026-12-14 04:21:19 IST",
+      "alt_deg": 12.71,
+      "az_deg": 106.4,
+      "tle_match": {
+        "matched": false,
+        "winner": null,
+        "best_candidates": [
+          {
+            "name": "YAOGAN-30 10A",
+            "norad_id": "48860",
+            "mm_rev_day": 15.034,
+            "sep_deg": 3.258,
+            "alt_deg": 13.76,
+            "az_deg": 103.24,
+            "sunlit": true
+          },
+          {
+            "name": "YAOGAN-31 04A",
+            "norad_id": "47854",
+            "mm_rev_day": 13.455,
+            "sep_deg": 3.366,
+            "alt_deg": 14.11,
+            "az_deg": 109.56,
+            "sunlit": true
+          },
+          {
+            "name": "STARLINK-6165",
+            "norad_id": "57127",
+            "mm_rev_day": 15.276,
+            "sep_deg": 4.216,
+            "alt_deg": 8.5,
+            "az_deg": 106.61,
+            "sunlit": true
+          }
+        ]
+      },
+      "assigned_label": "Starlink Flare"
+    },
+    {
+      "file": "IMG_3223.JPG",
+      "timestamp": "2026-12-14 04:35:54 IST",
+      "alt_deg": 9.55,
+      "az_deg": 107.33,
+      "tle_match": {
+        "matched": true,
+        "winner": {
+          "name": "HULIANWANG DIGUI-143",
+          "norad_id": "67441",
+          "mm_rev_day": 13.293,
+          "sep_deg": 1.79,
+          "alt_deg": 11.3,
+          "az_deg": 106.97,
+          "sunlit": true
+        },
+        "best_candidates": [
+          {
+            "name": "HULIANWANG DIGUI-143",
+            "norad_id": "67441",
+            "mm_rev_day": 13.293,
+            "sep_deg": 1.79,
+            "alt_deg": 11.3,
+            "az_deg": 106.97,
+            "sunlit": true
+          },
+          {
+            "name": "STARLINK-5986",
+            "norad_id": "56452",
+            "mm_rev_day": 15.302,
+            "sep_deg": 1.803,
+            "alt_deg": 8.04,
+            "az_deg": 106.34,
+            "sunlit": true
+          },
+          {
+            "name": "STARLINK-4343",
+            "norad_id": "53050",
+            "mm_rev_day": 15.334,
+            "sep_deg": 2.048,
+            "alt_deg": 9.15,
+            "az_deg": 109.37,
+            "sunlit": true
+          }
+        ]
+      },
+      "assigned_label": "Satellite: HULIANWANG DIGUI-143"
+    }
+  ]
+}

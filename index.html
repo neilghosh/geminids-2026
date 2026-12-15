@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geminids 2026 — Night to Sunrise Over Hyderabad</title>
+  <meta name="description" content="Geminids 2026 peak night astrophotography showcase from Hyderabad, India: Canon EOS 600D timelapses, star trails, radiant composites, confirmed meteors, and sunrise." />
+  <style>
+    :root {
+      --bg: #07090f;
+      --surface: #0d121d;
+      --card: #111827;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --emerald: #34d399;
+      --violet: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(ellipse at top, #0f172a 0%, #07090f 55%);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 20px 72px; }
+
+    /* Hero */
+    .hero {
+      padding: 32px 28px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(10, 15, 28, 0.96));
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      margin-bottom: 34px;
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+    .hero-sub {
+      margin: 0;
+      color: var(--muted);
+      max-width: 820px;
+      font-size: 0.98rem;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    .stat {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(30, 41, 59, 0.72);
+      border: 1px solid #2a3952;
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+    .stat strong { color: #f8fafc; }
+
+    nav.toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    nav.toc a {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    nav.toc a:hover { border-color: var(--accent); color: #fff; text-decoration: none; }
+
+    h2 {
+      margin: 44px 0 10px;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 22px;
+      border-radius: 4px;
+      background: var(--accent);
+    }
+    .sec-note { margin: 0 0 20px; color: var(--muted); font-size: 0.9rem; }
+
+    /* Grids & Cards */
+    .grid-videos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 22px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 22px;
+    }
+    .grid-meteors {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .card:hover { border-color: #334155; }
+    .card-body { padding: 15px 18px 18px; flex: 1; display: flex; flex-direction: column; }
+    .card-title { font-size: 1.02rem; font-weight: 700; color: #f8fafc; margin: 0 0 6px; }
+    .card-desc { font-size: 0.87rem; color: var(--muted); margin: 0 0 12px; flex: 1; }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.79rem;
+      color: #cbd5e1;
+      padding: 7px 10px;
+      background: #090d16;
+      border: 1px solid #1a2438;
+      border-radius: 8px;
+    }
+
+    /* Video Media Slot */
+    .media-box {
+      position: relative;
+      width: 100%;
+      background: #03050a;
+      overflow: hidden;
+    }
+    .media-box.ratio-3-2 { aspect-ratio: 3 / 2; }
+    .media-box.ratio-9-16 {
+      aspect-ratio: 9 / 16;
+      max-height: 440px;
+      margin: 0 auto;
+      width: auto;
+      max-width: 100%;
+    }
+    .reel-wrap {
+      background: #03050a;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+    }
+    .media-box iframe, .media-box img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: cover;
+      display: block;
+    }
+    .yt-badge {
+      position: absolute;
+      right: 12px;
+      top: 12px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(7, 10, 18, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(6px);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #e2e8f0;
+      pointer-events: none;
+    }
+    .play-hint {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .play-hint::after {
+      content: "";
+      margin-left: 4px;
+      border-style: solid;
+      border-width: 10px 0 10px 18px;
+      border-color: transparent transparent transparent rgba(255, 255, 255, 0.9);
+    }
+
+    /* Interactive Before/After Comparison Slider */
+    .compare-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    .compare-head {
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      user-select: none;
+      touch-action: none;
+      cursor: ew-resize;
+      background: #04060c;
+    }
+    .compare-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      pointer-events: none;
+    }
+    .compare-top {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 50% 0 0);
+    }
+    .compare-top img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+      pointer-events: none;
+    }
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.9);
+      border: 2px solid #fff;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+    }
+    .compare-pill {
+      position: absolute;
+      top: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(7, 10, 18, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #f8fafc;
+      pointer-events: none;
+    }
+    .compare-pill.left { left: 14px; }
+    .compare-pill.right { right: 14px; }
+
+    /* Still photos */
+    .zoomable { cursor: zoom-in; width: 100%; display: block; background: #03050a; }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+    .btn {
+      display: inline-block;
+      padding: 5px 11px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #172338;
+      border: 1px solid #2b3f60;
+      color: var(--accent);
+      cursor: pointer;
+    }
+    .btn:hover { background: #1e2e4a; text-decoration: none; }
+
+    /* Table */
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); background: var(--card); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #0d1422; color: #cbd5e1; font-weight: 600; }
+    tr:last-child td { border-bottom: 0; }
+    .ok { color: var(--emerald); font-weight: 600; }
+    .alt { color: var(--violet); font-weight: 600; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(3, 5, 10, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 86vh;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8);
+    }
+    .lightbox-bar {
+      margin-top: 12px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: #1e293b;
+      color: #fff;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    footer {
+      margin-top: 56px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media (max-width: 600px) {
+      .grid-2, .grid-videos, .grid-meteors { grid-template-columns: 1fr; }
+      .hero { padding: 22px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-eyebrow">13–14 December 2026 • Hyderabad, India (17.47°N, 78.31°E)</div>
+      <h1>Geminids 2026 — Night to Sunrise Astrophotography</h1>
+      <p class="hero-sub">
+        8.5 hours watching the eastern sky from moonless peak midnight to sunrise: Canon EOS 600D (18mm f/3.5, 1,617 rock-steady 15s frames) plate-solved to 0.119° RMS, stitched into a graded 4K GoPro sunrise, with 5 verified meteor strikes and live J2 TLE satellite identifications.
+      </p>
+      <div class="stats">
+        <span class="stat"><strong>5</strong> Confirmed Meteors</span>
+        <span class="stat"><strong>1,541</strong> Dark-Night Trail Frames</span>
+        <span class="stat"><strong>0.119°</strong> Astrometric RMS</span>
+        <span class="stat"><strong>4</strong> Pre-Dawn TLE Satellites ID'd</span>
+        <span class="stat"><strong>3</strong> Planets (Jupiter • Mars • Venus)</span>
+      </div>
+      <nav class="toc">
+        <a href="#videos">Timelapses &amp; Reels</a>
+        <a href="#comparisons">Interactive Before / After Comparisons</a>
+        <a href="#startrail">Star-Trail Master</a>
+        <a href="#meteors">5 Confirmed Meteor Strikes</a>
+        <a href="#satellites">Satellite TLE Identifications</a>
+      </nav>
+    </header>
+
+    <section id="videos">
+      <h2>Timelapses, Star Trails &amp; Vertical Reel</h2>
+      <p class="sec-note">Videos stream via YouTube once links are added in <code>videos.json</code>; previews show extracted high-res frame stills in the meantime.</p>
+      <div id="videos-grid" class="grid-videos"></div>
+    </section>
+
+    <section id="comparisons">
+      <h2>Interactive Before / After Comparisons</h2>
+      <p class="sec-note">Drag the slider left or right on any pair to compare annotated vs clean plates.</p>
+
+      <div class="compare-card">
+        <div class="compare-head">
+          <div>
+            <strong>Editorial Dark Geminid Radiant Illustration (5 Real Canon Strikes)</strong>
+            <div style="font-size:0.82rem;color:var(--muted);">2880×2160 • 6-epoch charcoal starfield + Hyderabad skyline • Meteor #1 traces 0.01° to Castor/Geminid radiant; #2–#5 show honest sporadic paths</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="assets/images/geminids_radiant_illustration_lines.jpg" target="_blank">Open With Lines</a>
+            <a class="btn" href="assets/images/geminids_radiant_illustration_clean.jpg" target="_blank">Open Clean</a>
+          </div>
+        </div>
+        <div class="compare-stage" data-compare>
+          <img src="assets/images/geminids_radiant_illustration_clean.jpg" alt="Clean Geminid Radiant Illustration" loading="lazy" />
+          <div class="compare-top">
+            <img src="assets/images/geminids_radiant_illustration_lines.jpg" alt="Lined Geminid Radiant Illustration" loading="lazy" />
+          </div>
+          <span class="compare-pill left">With Radiant &amp; Trajectory Lines</span>
+          <span class="compare-pill right">Clean (No Lines)</span>
+          <div class="compare-divider"></div>
+          <div class="compare-knob">⇄</div>
+        </div>
+      </div>
+
+      <div class="compare-card">
+        <div class="compare-head">
+          <div>
+            <strong>APOD-Style Wide Stereographic Radiant Composite</strong>
+            <div style="font-size:0.82rem;color:var(--muted);">3000×1800 • Spanning 130° (Gemini → Leo → Corvus → Virgo → Boötes) • All 5 meteors warped to J2000 sky coordinates</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="assets/images/meteor_radiant_composite_labeled.jpg" target="_blank">Open Labeled</a>
+            <a class="btn" href="assets/images/meteor_radiant_composite_clean.jpg" target="_blank">Open Clean</a>
+          </div>
+        </div>
+        <div class="compare-stage" data-compare>
+          <img src="assets/images/meteor_radiant_composite_clean.jpg" alt="APOD Radiant Composite Clean" loading="lazy" />
+          <div class="compare-top">
+            <img src="assets/images/meteor_radiant_composite_labeled.jpg" alt="APOD Radiant Composite Labeled" loading="lazy" />
+          </div>
+          <span class="compare-pill left">Constellations &amp; Radiant Plot</span>
+          <span class="compare-pill right">Clean Composite</span>
+          <div class="compare-divider"></div>
+          <div class="compare-knob">⇄</div>
+        </div>
+      </div>
+
+      <div class="compare-card">
+        <div class="compare-head">
+          <div>
+            <strong>Night-to-Sunrise Time-Slice Poster (22:27 → 07:02 IST)</strong>
+            <div style="font-size:0.82rem;color:var(--muted);">3072×2048 • 22 chronological 8°-slanted moments bridging dark starry night, blue hour, and golden sunrise</div>
+          </div>
+          <div class="btn-row">
+            <a class="btn" href="assets/images/timeslice_feathered.jpg" target="_blank">Open Feathered</a>
+            <a class="btn" href="assets/images/timeslice_crisp.jpg" target="_blank">Open Crisp</a>
+          </div>
+        </div>
+        <div class="compare-stage" data-compare>
+          <img src="assets/images/timeslice_crisp.jpg" alt="Crisp Time-Slice Poster" loading="lazy" />
+          <div class="compare-top">
+            <img src="assets/images/timeslice_feathered.jpg" alt="Feathered Time-Slice Poster" loading="lazy" />
+          </div>
+          <span class="compare-pill left">24px Cosine Feathered</span>
+          <span class="compare-pill right">Crisp 1px Dividers</span>
+          <div class="compare-divider"></div>
+          <div class="compare-knob">⇄</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="startrail">
+      <h2>Completed 7.3-Hour Star-Trail Still</h2>
+      <p class="sec-note">1,541 dark-night frames (22:26 → 05:47 IST) accumulated via background-subtracted starlight, stretched with arcsinh + 1.30× saturation, and blended seamlessly behind the Hyderabad skyline.</p>
+      <div class="card">
+        <img class="zoomable" src="assets/images/startrail_photo.jpg" data-caption="Completed 7.3-Hour Star Trail Photo (2048×1366, JPEG q=92)" alt="Completed Star Trail Photo" loading="lazy" />
+        <div class="card-body">
+          <div class="card-meta">
+            <span>2048×1366 • 1,541 Dark-Night Frames • Feathered 68px Skyline Mask</span>
+            <a href="assets/images/startrail_photo.jpg" target="_blank">Open Full Image ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="meteors">
+      <h2>5 Confirmed Meteor Strikes</h2>
+      <p class="sec-note">Audited from 1,295 science frames using zero-bias temporal subtraction, shear-ridge Radon + connected-streak detection, and two-stage aircraft/satellite rejection. Click any card to inspect full size.</p>
+      <div id="meteors-grid" class="grid-meteors"></div>
+    </section>
+
+    <section id="satellites">
+      <h2>Pre-Dawn Satellite TLE Identification</h2>
+      <p class="sec-note">Pre-dawn sunlit streaks near Venus (04:02–04:35 IST) propagated via J2-perturbed Keplerian orbit matching against 15,890 active Celestrak TLEs (accepted below 2.0° angular separation).</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Frame</th><th>Time (IST)</th><th>Measured Alt / Az</th><th>Matched Satellite</th><th>NORAD ID</th><th>Separation</th><th>Assigned Label</th>
+            </tr>
+          </thead>
+          <tbody id="sat-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      <span>Captured &amp; processed in Hyderabad, India • Zero camera originals altered</span>
+      <span><a href="data/plate_solve_report.json">Plate-Solve JSON</a> • <a href="data/satellite_id_report.json">Satellite TLE JSON</a> • <a href="videos.json">videos.json</a></span>
+    </footer>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true">
+    <button class="lightbox-close" onclick="closeLightbox()">Close ✕</button>
+    <img id="lb-img" src="" alt="" />
+    <div class="lightbox-bar">
+      <span id="lb-cap"></span>
+      <a id="lb-link" href="#" target="_blank">Open Original ↗</a>
+    </div>
+  </div>
+
+  <script>
+    function extractYouTubeId(url) {
+      if (!url) return null;
+      const trimmed = url.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      const patterns = [
+        /[?&]v=([a-zA-Z0-9_-]{11})/,
+        /youtu\.be\/([a-zA-Z0-9_-]{11})/,
+        /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/,
+        /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/,
+        /youtube\.com\/live\/([a-zA-Z0-9_-]{11})/
+      ];
+      for (const re of patterns) {
+        const m = trimmed.match(re);
+        if (m) return m[1];
+      }
+      return null;
+    }
+
+    async function loadVideos() {
+      const grid = document.getElementById("videos-grid");
+      try {
+        const res = await fetch("videos.json");
+        const data = await res.json();
+        grid.innerHTML = data.videos.map(v => {
+          const ytId = extractYouTubeId(v.youtube_url);
+          const isVertical = v.aspect === "9/16";
+          const ratioClass = isVertical ? "ratio-9-16" : "ratio-3-2";
+          let mediaHtml = "";
+          if (ytId) {
+            mediaHtml = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+          } else {
+            mediaHtml = `
+              <img src="${v.poster}" alt="${v.title}" loading="lazy" />
+              <div class="play-hint"></div>
+              <span class="yt-badge">YouTube upload pending</span>
+            `;
+          }
+          const boxHtml = `<div class="media-box ${ratioClass}">${mediaHtml}</div>`;
+          return `
+            <article class="card">
+              ${isVertical ? `<div class="reel-wrap">${boxHtml}</div>` : boxHtml}
+              <div class="card-body">
+                <h3 class="card-title">${v.title}</h3>
+                <p class="card-desc">${v.subtitle}</p>
+                <div class="card-meta">
+                  <span>${v.resolution}</span>
+                  <span>${v.duration}</span>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join("");
+      } catch (err) {
+        grid.innerHTML = `<p style="color:#f87171;">Failed to load videos.json</p>`;
+      }
+    }
+
+    const METEORS = [
+      {
+        num: 1, title: "Meteor #1 — True Geminid (0.01° Radiant Match)",
+        time: "14 Dec 2026 • 00:13:44 IST", sky: "High East (Hydra) • Alt 35.7°, Az 99.8° • 213 px streak",
+        preview: "assets/meteors/previews/01_IMG_2306_20261214_001344_IST.jpg",
+        crop: "assets/meteors/crops/meteor_01_IMG_2306.jpg"
+      },
+      {
+        num: 2, title: "Meteor #2 — Bright Sporadic",
+        time: "14 Dec 2026 • 01:52:21 IST", sky: "Mid ENE (Leo Minor) • Alt 32.3°, Az 72.3° • 249 px streak",
+        preview: "assets/meteors/previews/02_IMG_2651_20261214_015221_IST.jpg",
+        crop: "assets/meteors/crops/meteor_02_IMG_2651.jpg"
+      },
+      {
+        num: 3, title: "Meteor #3 — Faint East Streak",
+        time: "14 Dec 2026 • 03:23:16 IST", sky: "Low East (Virgo) • Alt 18.7°, Az 96.1° • 97 px streak",
+        preview: "assets/meteors/previews/03_IMG_2969_20261214_032316_IST.jpg",
+        crop: "assets/meteors/crops/meteor_03_IMG_2969.jpg"
+      },
+      {
+        num: 4, title: "Meteor #4 — Pre-Dawn High Sporadic",
+        time: "14 Dec 2026 • 04:18:27 IST", sky: "Mid East (Boötes) • Alt 30.3°, Az 88.3° • 65 px streak",
+        preview: "assets/meteors/previews/04_IMG_3162_20261214_041827_IST.jpg",
+        crop: "assets/meteors/crops/meteor_04_IMG_3162.jpg"
+      },
+      {
+        num: 5, title: "Meteor #5 — Morning Low Streak",
+        time: "14 Dec 2026 • 04:29:19 IST", sky: "Low East (Virgo) • Alt 11.7°, Az 98.5° • 96 px streak",
+        preview: "assets/meteors/previews/05_IMG_3200_20261214_042919_IST.jpg",
+        crop: "assets/meteors/crops/meteor_05_IMG_3200.jpg"
+      }
+    ];
+
+    function renderMeteors() {
+      const grid = document.getElementById("meteors-grid");
+      grid.innerHTML = METEORS.map(m => `
+        <article class="card">
+          <img class="zoomable" src="${m.preview}" data-caption="${m.title} — ${m.time}" alt="${m.title}" loading="lazy" />
+          <div class="card-body">
+            <h3 class="card-title">${m.title}</h3>
+            <p class="card-desc">${m.time}<br />${m.sky}</p>
+            <div class="btn-row">
+              <button class="btn" onclick="openLightbox('${m.preview}', '${m.title} — Annotated Full Frame')">Annotated Frame</button>
+              <button class="btn" onclick="openLightbox('${m.crop}', '${m.title} — 4-Panel Proof [t-1 | t | t+1 | 15x Diff]')">4-Panel Diff Proof</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    async function loadSatellites() {
+      const tbody = document.getElementById("sat-tbody");
+      try {
+        const res = await fetch("data/satellite_id_report.json");
+        const data = await res.json();
+        tbody.innerHTML = data.tracks.map(t => {
+          const w = t.tle_match && t.tle_match.winner;
+          const best = t.tle_match && t.tle_match.best_candidates && t.tle_match.best_candidates[0];
+          return `
+            <tr>
+              <td><code>${t.file}</code></td>
+              <td>${t.timestamp.replace("2026-12-14 ", "")}</td>
+              <td>${t.alt_deg}° / ${t.az_deg}°</td>
+              <td class="${w ? "ok" : "alt"}">${w ? w.name : `Unmatched &lt;2.0° (nearest ${best ? best.name : "—"})`}</td>
+              <td>${w ? w.norad_id : "—"}</td>
+              <td>${w ? `${w.sep_deg}° (sunlit)` : (best ? `${best.sep_deg}°` : "—")}</td>
+              <td><strong>${t.assigned_label}</strong></td>
+            </tr>
+          `;
+        }).join("");
+      } catch (err) {
+        tbody.innerHTML = `<tr><td colspan="7">Could not load satellite_id_report.json</td></tr>`;
+      }
+    }
+
+    function initComparisons() {
+      document.querySelectorAll("[data-compare]").forEach(stage => {
+        const top = stage.querySelector(".compare-top");
+        const div = stage.querySelector(".compare-divider");
+        const knob = stage.querySelector(".compare-knob");
+        let active = false;
+        const setPos = (clientX) => {
+          const r = stage.getBoundingClientRect();
+          const pct = Math.max(0, Math.min(100, ((clientX - r.left) / r.width) * 100));
+          top.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+          div.style.left = pct + "%";
+          knob.style.left = pct + "%";
+        };
+        stage.addEventListener("pointerdown", e => {
+          active = true;
+          stage.setPointerCapture(e.pointerId);
+          setPos(e.clientX);
+        });
+        stage.addEventListener("pointermove", e => { if (active) setPos(e.clientX); });
+        stage.addEventListener("pointerup", () => { active = false; });
+        stage.addEventListener("pointercancel", () => { active = false; });
+      });
+    }
+
+    const lb = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCap = document.getElementById("lb-cap");
+    const lbLink = document.getElementById("lb-link");
+    function openLightbox(src, cap) {
+      lbImg.src = src;
+      lbCap.textContent = cap || "";
+      lbLink.href = src;
+      lb.classList.add("open");
+    }
+    function closeLightbox() { lb.classList.remove("open"); }
+    lb.addEventListener("click", e => { if (e.target === lb) closeLightbox(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+    document.addEventListener("click", e => {
+      if (e.target.classList.contains("zoomable")) {
+        openLightbox(e.target.getAttribute("src"), e.target.getAttribute("data-caption") || e.target.alt);
+      }
+    });
+
+    loadVideos();
+    renderMeteors();
+    loadSatellites();
+    initComparisons();
+  </script>
+</body>
+</html>

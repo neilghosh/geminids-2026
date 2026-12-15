@@ -1,0 +1,38 @@
+{
+  "camera": "Canon EOS 600D",
+  "sensor_width_mm": 22.3,
+  "focal_length_mm": 18.0,
+  "observer": {
+    "lat_deg": 17.47,
+    "lon_deg": 78.31,
+    "timezone": "IST (+05:30)",
+    "city": "Hyderabad, India"
+  },
+  "quarter_res": {
+    "width": 1296,
+    "height": 864,
+    "f_px": 1056.0
+  },
+  "full_res": {
+    "width": 5184,
+    "height": 3456,
+    "f_px": 4224.0
+  },
+  "out_res": {
+    "width": 2048,
+    "height": 1366,
+    "f_px": 1668.74
+  },
+  "pointing": {
+    "az0_deg": 90.86,
+    "alt0_deg": 22.27,
+    "roll_deg": -0.29,
+    "rms_deg": 0.119
+  },
+  "edges": {
+    "top_mid": "E (91 deg, Alt 45 deg)",
+    "bottom_mid": "E (91 deg)",
+    "left_mid": "ENE (57 deg, Alt 19 deg)",
+    "right_mid": "ESE (124 deg, Alt 19 deg)"
+  }
+}

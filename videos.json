@@ -1,0 +1,81 @@
+{
+  "videos": [
+    {
+      "id": "labeled-sunrise",
+      "title": "Labeled Night-to-Sunrise Master",
+      "subtitle": "Choreographed constellations, auto-snapped planets, aircraft reticles, J2-matched satellites, and graded 3:2 sunrise stitch.",
+      "duration": "1:22",
+      "resolution": "2048×1366 • 30 fps",
+      "local_file": "Geminids_2026_artifacts/timelapse_labeled_sunrise.mp4",
+      "poster": "assets/posters/poster_labeled_sunrise.jpg",
+      "aspect": "3/2",
+      "youtube_url": ""
+    },
+    {
+      "id": "meteor-freeze",
+      "title": "Meteor Freeze-Frame + Labeled Sky",
+      "subtitle": "All 5 confirmed Canon 600D meteors slowed & frozen with 500×500 background-cleaned insets plus labeled planets, constellations & satellites.",
+      "duration": "1:08",
+      "resolution": "2160×1440 • 30 fps",
+      "local_file": "Geminids_2026_meteors/Geminids_2026_Canon_Timelapse_Labeled.mp4",
+      "poster": "assets/posters/poster_meteor_freeze.jpg",
+      "aspect": "3/2",
+      "youtube_url": ""
+    },
+    {
+      "id": "comet-trails",
+      "title": "Comet-Mode Fading Star Trails",
+      "subtitle": "Exponentially decaying glowing star trails (~35–45 min comet tails) across 7.3 hours of dark astronomical night.",
+      "duration": "0:51",
+      "resolution": "2048×1366 • 30 fps",
+      "local_file": "Geminids_2026_artifacts/comet_startrails.mp4",
+      "poster": "assets/posters/poster_comet.jpg",
+      "aspect": "3/2",
+      "youtube_url": ""
+    },
+    {
+      "id": "startrail-build",
+      "title": "Cumulative Star-Trail Animation",
+      "subtitle": "1,541 background-subtracted dark-night frames accumulated arc-by-arc over a 16-frame clean skyline base.",
+      "duration": "0:53",
+      "resolution": "2048×1366 • 30 fps",
+      "local_file": "Geminids_2026_artifacts/startrail_video.mp4",
+      "poster": "assets/posters/poster_startrail_video.jpg",
+      "aspect": "3/2",
+      "youtube_url": ""
+    },
+    {
+      "id": "timelapse-clean",
+      "title": "Clean Exposure-Equalized Night Timelapse",
+      "subtitle": "1,617 rock-steady frames (22:26 → 06:08 IST) with Auto-ISO flicker suppression and subtle local high-pass star pop.",
+      "duration": "0:54",
+      "resolution": "2048×1366 • 30 fps",
+      "local_file": "Geminids_2026_artifacts/timelapse.mp4",
+      "poster": "assets/posters/poster_timelapse_clean.jpg",
+      "aspect": "3/2",
+      "youtube_url": ""
+    },
+    {
+      "id": "sunrise-3x2",
+      "title": "Graded Golden Sunrise Over Hyderabad",
+      "subtitle": "Deflickered 3:2 crop of 4K sunrise footage framing both the western tower skyline and the rising sun (06:26 → 07:03 IST).",
+      "duration": "0:30",
+      "resolution": "2048×1366 • 30 fps",
+      "local_file": "Geminids_2026_artifacts/sunrise_graded_3x2.mp4",
+      "poster": "assets/posters/poster_sunrise.jpg",
+      "aspect": "3/2",
+      "youtube_url": ""
+    },
+    {
+      "id": "reel-9x16",
+      "title": "9:16 Vertical Reel — Night to Sunrise",
+      "subtitle": "Ken Burns horizontal sky pan from Gemini to Venus + sunrise crossfade + 2.5s star-trail finale inside safe zones.",
+      "duration": "0:52",
+      "resolution": "1080×1920 • 30 fps",
+      "local_file": "Geminids_2026_artifacts/astro_reel_9x16.mp4",
+      "poster": "assets/posters/poster_reel_9x16.jpg",
+      "aspect": "9/16",
+      "youtube_url": ""
+    }
+  ]
+}
