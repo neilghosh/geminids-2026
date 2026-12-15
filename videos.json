@@ -2,47 +2,47 @@
   "videos": [
     {
       "id": "labeled-sunrise",
-      "title": "Labeled Night-to-Sunrise Master",
+      "title": "Labeled Night-to-Sunrise Over Hyderabad",
       "subtitle": "Choreographed constellations, auto-snapped planets, aircraft reticles, J2-matched satellites, and graded 3:2 sunrise stitch.",
-      "duration": "1:22",
+      "duration": "1:23",
       "resolution": "2048×1366 • 30 fps",
       "local_file": "Geminids_2026_artifacts/timelapse_labeled_sunrise.mp4",
       "poster": "assets/posters/poster_labeled_sunrise.jpg",
       "aspect": "3/2",
-      "youtube_url": ""
+      "youtube_url": "https://youtu.be/MQvehb8bVwQ"
     },
     {
-      "id": "meteor-freeze",
-      "title": "Meteor Freeze-Frame + Labeled Sky",
-      "subtitle": "All 5 confirmed Canon 600D meteors slowed & frozen with 500×500 background-cleaned insets plus labeled planets, constellations & satellites.",
-      "duration": "1:08",
-      "resolution": "2160×1440 • 30 fps",
-      "local_file": "Geminids_2026_meteors/Geminids_2026_Canon_Timelapse_Labeled.mp4",
-      "poster": "assets/posters/poster_meteor_freeze.jpg",
+      "id": "labeled-night",
+      "title": "Choreographed Labeled Night Sky",
+      "subtitle": "Non-crowded Gemini, Leo, Corvus, Virgo & Boötes overlays, bright stars, planets, aircraft, pre-dawn satellites, and 5 meteor highlights.",
+      "duration": "0:54",
+      "resolution": "2048×1366 • 30 fps",
+      "local_file": "Geminids_2026_artifacts/timelapse_labeled_night.mp4",
+      "poster": "assets/posters/poster_labeled_night.jpg",
       "aspect": "3/2",
-      "youtube_url": ""
+      "youtube_url": "https://youtu.be/cuUbIN0OzPs"
     },
     {
       "id": "comet-trails",
       "title": "Comet-Mode Fading Star Trails",
       "subtitle": "Exponentially decaying glowing star trails (~35–45 min comet tails) across 7.3 hours of dark astronomical night.",
-      "duration": "0:51",
+      "duration": "0:52",
       "resolution": "2048×1366 • 30 fps",
       "local_file": "Geminids_2026_artifacts/comet_startrails.mp4",
       "poster": "assets/posters/poster_comet.jpg",
       "aspect": "3/2",
-      "youtube_url": ""
+      "youtube_url": "https://youtu.be/SuJp5a0Xmfo"
     },
     {
       "id": "startrail-build",
       "title": "Cumulative Star-Trail Animation",
       "subtitle": "1,541 background-subtracted dark-night frames accumulated arc-by-arc over a 16-frame clean skyline base.",
-      "duration": "0:53",
+      "duration": "0:54",
       "resolution": "2048×1366 • 30 fps",
       "local_file": "Geminids_2026_artifacts/startrail_video.mp4",
       "poster": "assets/posters/poster_startrail_video.jpg",
       "aspect": "3/2",
-      "youtube_url": ""
+      "youtube_url": "https://youtu.be/6y_kevwrH0Q"
     },
     {
       "id": "timelapse-clean",
@@ -53,7 +53,7 @@
       "local_file": "Geminids_2026_artifacts/timelapse.mp4",
       "poster": "assets/posters/poster_timelapse_clean.jpg",
       "aspect": "3/2",
-      "youtube_url": ""
+      "youtube_url": "https://youtu.be/Jy0glaN4SXo"
     },
     {
       "id": "sunrise-3x2",
@@ -64,17 +64,28 @@
       "local_file": "Geminids_2026_artifacts/sunrise_graded_3x2.mp4",
       "poster": "assets/posters/poster_sunrise.jpg",
       "aspect": "3/2",
-      "youtube_url": ""
+      "youtube_url": "https://youtu.be/go_zcI4l47M"
     },
     {
       "id": "reel-9x16",
-      "title": "9:16 Vertical Reel — Night to Sunrise",
+      "title": "9:16 Vertical Reel — Night to Sunrise #Shorts",
       "subtitle": "Ken Burns horizontal sky pan from Gemini to Venus + sunrise crossfade + 2.5s star-trail finale inside safe zones.",
       "duration": "0:52",
       "resolution": "1080×1920 • 30 fps",
       "local_file": "Geminids_2026_artifacts/astro_reel_9x16.mp4",
       "poster": "assets/posters/poster_reel_9x16.jpg",
       "aspect": "9/16",
+      "youtube_url": "https://youtube.com/shorts/ijj6IJMLvMY"
+    },
+    {
+      "id": "meteor-freeze",
+      "title": "Meteor Freeze-Frame + Magnified Insets",
+      "subtitle": "All 5 confirmed Canon 600D meteors slowed & frozen with 500×500 background-cleaned insets plus labeled sky.",
+      "duration": "1:08",
+      "resolution": "2160×1440 • 30 fps",
+      "local_file": "Geminids_2026_meteors/Geminids_2026_Canon_Timelapse_Labeled.mp4",
+      "poster": "assets/posters/poster_meteor_freeze.jpg",
+      "aspect": "3/2",
       "youtube_url": ""
     }
   ]
