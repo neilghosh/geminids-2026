@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Geminids 2026 — Night to Sunrise Over Hyderabad</title>
-  <meta name="description" content="Geminids 2026 peak night astrophotography showcase from Hyderabad, India: Canon EOS 600D timelapses, star trails, radiant composites, confirmed meteors, and sunrise." />
+  <meta name="description" content="Geminids 2026 peak night astrophotography showcase from Hyderabad, India: dual-camera Canon EOS 600D and GoPro HERO10 Black timelapses, star trails, radiant composites, confirmed meteors, and sunrise." />
   <style>
     :root {
       --bg: #07090f;
@@ -99,6 +99,118 @@
     }
     nav.toc a:hover { border-color: var(--accent); color: #fff; text-decoration: none; }
 
+    /* Sticky Top-Level Camera Switcher */
+    .cam-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      margin: 18px 0 8px;
+      padding: 12px 14px;
+      background: rgba(6, 9, 18, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    .cam-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .cam-tab {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 11px;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      cursor: pointer;
+      font: inherit;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cam-tab:hover { border-color: #3b527a; color: #fff; }
+    .cam-tab.active {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.12));
+      border-color: var(--accent);
+      color: #f8fafc;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.28);
+    }
+    .cam-tab-title {
+      display: block;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .cam-tab-sub {
+      display: block;
+      margin-top: 2px;
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+    .cam-tab.active .cam-tab-sub { color: #bae6fd; }
+    .cam-toc {
+      display: none;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+    .cam-toc.active { display: flex; }
+    .cam-toc a {
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: #0b1120;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 0.81rem;
+      font-weight: 600;
+    }
+    .cam-toc a:hover { border-color: var(--accent); color: #fff; text-decoration: none; }
+    .cam-panel { display: none; }
+    .cam-panel.active { display: block; }
+    .panel-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 18px 0 4px;
+    }
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .spec-item {
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .spec-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .spec-val {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #f8fafc;
+    }
+    .gopro-featured-wrap { margin-bottom: 22px; }
+    .grid-gopro-videos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
     h2 {
       margin: 44px 0 10px;
       font-size: 1.32rem;
@@ -168,6 +280,7 @@
       overflow: hidden;
     }
     .media-box.ratio-3-2 { aspect-ratio: 3 / 2; }
+    .media-box.ratio-4-3 { aspect-ratio: 4 / 3; }
     .media-box.ratio-9-16 {
       width: min(270px, 76vw);
       aspect-ratio: 9 / 16;
@@ -473,12 +586,22 @@
       justify-content: space-between;
       gap: 12px;
     }
+    @media (max-width: 720px) {
+      .grid-gopro-videos { grid-template-columns: 1fr; }
+    }
     @media (max-width: 600px) {
       .wrap { padding: 16px 14px 56px; }
-      .grid-2, .grid-videos, .grid-meteors { grid-template-columns: 1fr; }
+      .grid-2, .grid-videos, .grid-meteors, .grid-gopro-videos { grid-template-columns: 1fr; }
       .hero { padding: 20px 16px; }
       .card-meta { flex-wrap: wrap; }
       nav.toc a, .btn { padding: 8px 12px; }
+      .cam-bar { padding: 10px; border-radius: 12px; }
+      .cam-tabs { gap: 8px; }
+      .cam-tab { padding: 9px 10px; }
+      .cam-tab-title { font-size: 0.8rem; }
+      .cam-tab-sub { font-size: 0.69rem; }
+      .cam-toc { gap: 6px; }
+      .cam-toc a { padding: 6px 9px; font-size: 0.74rem; }
       .compare-pill {
         font-size: 0.68rem;
         padding: 3px 8px;
@@ -500,25 +623,46 @@
       <div class="hero-eyebrow">13–14 December 2026 • Hyderabad, India (17.47°N, 78.31°E)</div>
       <h1>Geminids 2026 — Night to Sunrise Astrophotography</h1>
       <p class="hero-sub">
-        8.5 hours watching the eastern sky from moonless peak midnight to sunrise: Canon EOS 600D (18mm f/3.5, 1,617 rock-steady 15s frames) plate-solved to 0.119° RMS, stitched into a graded 4K GoPro sunrise, with 5 verified meteor strikes and live J2 TLE satellite identifications.
+        Dual-camera overnight Geminids session from Hyderabad: explore the Canon EOS 600D 18mm eastern sky dataset (1,617 frames, 5 verified meteors, TLE satellites) or switch to the GoPro HERO10 Black wide-sky timelapse, winter plate solve, and sunrise archive.
       </p>
-      <div class="stats">
+    </header>
+
+    <div class="cam-bar" role="navigation" aria-label="Camera switcher">
+      <div class="cam-tabs" role="tablist" aria-label="Cameras">
+        <button id="tab-canon" class="cam-tab active" role="tab" aria-selected="true" aria-controls="panel-canon" data-cam="canon" onclick="switchCamera('canon')">
+          <span class="cam-tab-title">Canon EOS 600D • 18mm East</span>
+          <span class="cam-tab-sub">1,617 frames • 5 meteors • TLE IDs</span>
+        </button>
+        <button id="tab-gopro" class="cam-tab" role="tab" aria-selected="false" aria-controls="panel-gopro" data-cam="gopro" onclick="switchCamera('gopro')">
+          <span class="cam-tab-title">GoPro HERO10 Black • Wide Sky</span>
+          <span class="cam-tab-sub">Night to sunrise • 41-star plate solve</span>
+        </button>
+      </div>
+      <nav id="toc-canon" class="cam-toc active" aria-label="Canon sections">
+        <a href="#videos">Timelapses &amp; Reels</a>
+        <a href="#comparisons">Before / After Comparisons</a>
+        <a href="#startrail">Star-Trail Master</a>
+        <a href="#meteors">5 Confirmed Meteors</a>
+        <a href="#satellites">Satellite TLE IDs</a>
+      </nav>
+      <nav id="toc-gopro" class="cam-toc" aria-label="GoPro sections">
+        <a href="#gopro-specs">Capture &amp; Plate-Solve Specs</a>
+        <a href="#gopro-videos">GoPro Videos</a>
+        <a href="#gopro-comparison">Winter Sky Comparison</a>
+        <a href="#gopro-startrail">Star-Trail Master</a>
+      </nav>
+    </div>
+
+    <div id="panel-canon" class="cam-panel active" role="tabpanel" aria-labelledby="tab-canon">
+      <div class="panel-stats">
         <span class="stat"><strong>5</strong> Confirmed Meteors</span>
         <span class="stat"><strong>1,541</strong> Dark-Night Trail Frames</span>
         <span class="stat"><strong>0.119°</strong> Astrometric RMS</span>
         <span class="stat"><strong>4</strong> Pre-Dawn TLE Satellites ID'd</span>
         <span class="stat"><strong>3</strong> Planets (Jupiter • Mars • Venus)</span>
       </div>
-      <nav class="toc">
-        <a href="#videos">Timelapses &amp; Reels</a>
-        <a href="#comparisons">Interactive Before / After Comparisons</a>
-        <a href="#startrail">Star-Trail Master</a>
-        <a href="#meteors">5 Confirmed Meteor Strikes</a>
-        <a href="#satellites">Satellite TLE Identifications</a>
-      </nav>
-    </header>
 
-    <section id="videos">
+      <section id="videos">
       <h2>Timelapses, Star Trails &amp; Vertical Reel</h2>
       <p class="sec-note">Videos stream via YouTube once links are added in <code>videos.json</code>; previews show extracted high-res frame stills in the meantime.</p>
       <div id="videos-grid" class="grid-videos"></div>
@@ -641,10 +785,95 @@
         </table>
       </div>
     </section>
+    </div><!-- /#panel-canon -->
+
+    <div id="panel-gopro" class="cam-panel" role="tabpanel" aria-labelledby="tab-gopro">
+      <section id="gopro-specs">
+        <h2>GoPro Capture &amp; Wide-Field Plate-Solve Specs</h2>
+        <p class="sec-note">Standalone wide-field overnight capture on GoPro HERO10 Black looking east over Hyderabad (<a href="data/gopro_plate_solve_report.json">gopro_plate_solve_report.json</a>).</p>
+        <div class="spec-strip">
+          <div class="spec-item">
+            <div class="spec-label">Camera &amp; Framing</div>
+            <div class="spec-val">GoPro HERO10 Black • 4:3 Wide Sky</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Observer Location</div>
+            <div class="spec-val">Hyderabad, India (17.47°N, 78.31°E)</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Center Pointing</div>
+            <div class="spec-val">Az 91.9° E • El 38.2° • Roll −3.7°</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Wide-Field Astrometry</div>
+            <div class="spec-val">41 Stars • 0.30 px RMS (0.22 px med)</div>
+          </div>
+          <div class="spec-item">
+            <div class="spec-label">Winter Sky Stack</div>
+            <div class="spec-val">35 Night Frames (Ref 22:36 IST)</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gopro-videos">
+        <h2>GoPro Night-to-Sunrise &amp; Star-Trail Videos</h2>
+        <p class="sec-note">2048×1536 (4:3) 30 fps masters uploaded independently from the Canon dataset: featured labeled full-night master followed by night timelapses, cumulative trails, and graded sunrise.</p>
+        <div id="gopro-featured" class="gopro-featured-wrap"></div>
+        <div id="gopro-grid" class="grid-gopro-videos"></div>
+      </section>
+
+      <section id="gopro-comparison">
+        <h2>Interactive Winter Sky Plate-Solve Comparison</h2>
+        <p class="sec-note">Drag the slider left or right to compare the 41-star labeled winter hexagon overlay against the clean 35-frame GoPro stack.</p>
+        <div class="compare-card">
+          <div class="compare-head">
+            <div>
+              <strong>GoPro Wide-Field Winter Sky Stack (35 Frames • 0.30 px RMS)</strong>
+              <div style="font-size:0.82rem;color:var(--muted);">2400×1800 • Sirius, Capella, Rigel, Procyon, Betelgeuse, Aldebaran, Pollux &amp; Castor solved across the wide field</div>
+            </div>
+            <div class="btn-row">
+              <button class="btn primary" onclick="openLightbox('assets/gopro/winter_sky_stacked_labeled.jpg', 'GoPro Wide-Field Winter Sky Stack (Labeled • 41 Stars)', { altSrc: 'assets/gopro/winter_sky_stacked_clean.jpg', altCap: 'GoPro Wide-Field Winter Sky Stack (Clean • 35 Frames)', labelA: 'Labeled', labelB: 'Clean' })">⛶ Fullscreen / Pinch Zoom</button>
+              <a class="btn" href="assets/gopro/winter_sky_stacked_labeled.jpg" target="_blank">Labeled ↗</a>
+              <a class="btn" href="assets/gopro/winter_sky_stacked_clean.jpg" target="_blank">Clean ↗</a>
+            </div>
+          </div>
+          <div class="compare-stage" data-compare>
+            <img src="assets/gopro/winter_sky_stacked_clean.jpg" alt="GoPro Clean Winter Sky Stack" loading="lazy" />
+            <div class="compare-top">
+              <img src="assets/gopro/winter_sky_stacked_labeled.jpg" alt="GoPro Labeled Winter Sky Stack" loading="lazy" />
+            </div>
+            <span class="compare-pill left">Labeled (41 Solved Stars)</span>
+            <span class="compare-pill right">Clean 35-Frame Stack</span>
+            <div class="compare-divider"></div>
+            <div class="compare-knob">⇄</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="gopro-startrail">
+        <h2>GoPro Wide-Sky Star-Trail Master</h2>
+        <p class="sec-note">Full 4:3 wide-angle cumulative star-trail still capturing overhead sidereal arcs above Hyderabad during the 13–14 December Geminids peak night.</p>
+        <div class="card">
+          <div class="zoom-wrap">
+            <img class="zoomable" src="assets/gopro/geminids_startrail_photo.jpg" data-caption="GoPro Wide-Sky Cumulative Star-Trail Photo (2048×1536)" alt="GoPro Wide-Sky Star Trail Photo" loading="lazy" />
+            <span class="zoom-badge">⛶ Tap to Pinch-Zoom</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <span>2048×1536 • 4:3 Wide-Field Star-Trail Composite</span>
+              <div class="btn-row" style="margin-top:0;">
+                <button class="btn primary" onclick="openLightbox('assets/gopro/geminids_startrail_photo.jpg', 'GoPro Wide-Sky Cumulative Star-Trail Photo (2048×1536)')">⛶ Fullscreen / Zoom</button>
+                <a class="btn" href="assets/gopro/geminids_startrail_photo.jpg" target="_blank">Raw ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div><!-- /#panel-gopro -->
 
     <footer>
       <span>Captured &amp; processed in Hyderabad, India • Zero camera originals altered</span>
-      <span><a href="data/plate_solve_report.json">Plate-Solve JSON</a> • <a href="data/satellite_id_report.json">Satellite TLE JSON</a> • <a href="videos.json">videos.json</a></span>
+      <span><a href="data/plate_solve_report.json">Canon Plate-Solve JSON</a> • <a href="data/satellite_id_report.json">Satellite TLE JSON</a> • <a href="videos.json">videos.json</a> • <a href="data/gopro_plate_solve_report.json">GoPro Plate-Solve JSON</a> • <a href="gopro_videos.json">gopro_videos.json</a></span>
     </footer>
   </div>
 
@@ -775,6 +1004,69 @@
       ]
     };
 
+    const DEFAULT_GOPRO_VIDEOS = {
+      "videos": [
+        {
+          "id": "gopro-night-to-sunrise-labeled",
+          "featured": true,
+          "title": "GoPro Labeled Night to Sunrise Master",
+          "subtitle": "Full-night wide-field GoPro HERO10 Black timelapse over Hyderabad, plate-solved and labeled for bright winter stars, Jupiter, constellations, tracked aircraft/satellite passes, and a graded 4:3 sunrise finale.",
+          "duration": "1:23 (2,491 frames)",
+          "resolution": "2048×1536 • 30 fps",
+          "local_file": "geminids_night_to_sunrise_labeled.mp4",
+          "poster": "assets/gopro/thumbs/poster_gopro_night_to_sunrise_labeled.jpg",
+          "aspect": "4/3",
+          "youtube_url": "https://youtu.be/RqGlxMHhE1E"
+        },
+        {
+          "id": "gopro-timelapse-labeled",
+          "title": "GoPro Labeled Night Timelapse (Wide Sky)",
+          "subtitle": "Wide-field winter sky plate-solved to 0.30 px RMS with timed callouts for Sirius, Canopus, Rigel, Procyon, Betelgeuse, Capella, Aldebaran, Jupiter, and tracked passes.",
+          "duration": "0:54 (1,629 frames)",
+          "resolution": "2048×1536 • 30 fps",
+          "local_file": "geminids_timelapse_labeled.mp4",
+          "poster": "assets/gopro/thumbs/poster_gopro_timelapse_labeled.jpg",
+          "aspect": "4/3",
+          "youtube_url": "https://youtu.be/AiIeA6uZx3Q"
+        },
+        {
+          "id": "gopro-timelapse-clean",
+          "title": "GoPro Clean Night Timelapse (Unlabeled)",
+          "subtitle": "Unobstructed wide-sky GoPro HERO10 Black night timelapse watching Orion, Canis Major, Gemini, and Taurus drift toward pre-dawn twilight.",
+          "duration": "0:54 (1,629 frames)",
+          "resolution": "2048×1536 • 30 fps",
+          "local_file": "geminids_timelapse.mp4",
+          "poster": "assets/gopro/thumbs/poster_gopro_timelapse_clean.jpg",
+          "aspect": "4/3",
+          "youtube_url": "https://youtu.be/m2ZB1bn3smE"
+        },
+        {
+          "id": "gopro-startrail-video",
+          "title": "GoPro Cumulative Star-Trail Build",
+          "subtitle": "Progressive 4:3 GoPro HERO10 Black star-trail evolution across the peak night, tracing sidereal arcs across the wide-angle field.",
+          "duration": "0:53 (1,597 frames)",
+          "resolution": "2048×1536 • 30 fps",
+          "local_file": "geminids_startrail_video.mp4",
+          "poster": "assets/gopro/thumbs/poster_gopro_startrail_video.jpg",
+          "aspect": "4/3",
+          "youtube_url": "https://youtu.be/A62RlC5gy7o"
+        },
+        {
+          "id": "gopro-sunrise-graded",
+          "title": "GoPro Graded 4:3 Sunrise Timelapse",
+          "subtitle": "Exposure-graded 4:3 GoPro sunrise timelapse over Hyderabad closing the overnight Geminids session from blue hour into golden dawn.",
+          "duration": "0:30 (907 frames)",
+          "resolution": "2048×1536 • 30 fps",
+          "local_file": "sunrise_timelapse_graded.mp4",
+          "poster": "assets/gopro/thumbs/poster_gopro_sunrise_graded.jpg",
+          "aspect": "4/3",
+          "youtube_url": "https://youtu.be/81cUwVvDvoo"
+        }
+      ]
+    };
+
+    let activeCamera = "canon";
+
     const DEFAULT_SATELLITES = {
       "tracks": [
         { "file": "IMG_3106.JPG", "timestamp": "2026-12-14 04:02:26 IST", "alt_deg": 7.57, "az_deg": 105.65, "tle_match": { "winner": { "name": "QIANFAN-170", "norad_id": "69387", "sep_deg": 1.356 } }, "assigned_label": "Satellite: QIANFAN-170" },
@@ -786,37 +1078,112 @@
       ]
     };
 
+    function buildVideoCardHtml(v, isPanelActive) {
+      const ytId = extractYouTubeId(v.youtube_url);
+      const isVertical = v.aspect === "9/16";
+      const ratioClass = isVertical ? "ratio-9-16" : (v.aspect === "4/3" ? "ratio-4-3" : "ratio-3-2");
+      let mediaHtml = "";
+      if (ytId) {
+        const embedUrl = `https://www.youtube-nocookie.com/embed/${ytId}?rel=0`;
+        const srcUrl = isPanelActive ? embedUrl : "about:blank";
+        mediaHtml = `<iframe src="${srcUrl}" data-src="${embedUrl}" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+      } else {
+        mediaHtml = `
+          <img src="${v.poster}" alt="${v.title}" loading="lazy" />
+          <div class="play-hint"></div>
+          <span class="yt-badge">YouTube upload pending</span>
+        `;
+      }
+      const boxHtml = `<div class="media-box ${ratioClass}">${mediaHtml}</div>`;
+      return `
+        <article class="card">
+          ${isVertical ? `<div class="reel-wrap">${boxHtml}</div>` : boxHtml}
+          <div class="card-body">
+            <h3 class="card-title">${v.title}</h3>
+            <p class="card-desc">${v.subtitle}</p>
+            <div class="card-meta">
+              <span>${v.resolution}</span>
+              <span>${v.duration}</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
     function renderVideos(data) {
       const grid = document.getElementById("videos-grid");
-      grid.innerHTML = data.videos.map(v => {
-        const ytId = extractYouTubeId(v.youtube_url);
-        const isVertical = v.aspect === "9/16";
-        const ratioClass = isVertical ? "ratio-9-16" : "ratio-3-2";
-        let mediaHtml = "";
-        if (ytId) {
-          mediaHtml = `<iframe src="https://www.youtube-nocookie.com/embed/${ytId}?rel=0" title="${v.title}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
-        } else {
-          mediaHtml = `
-            <img src="${v.poster}" alt="${v.title}" loading="lazy" />
-            <div class="play-hint"></div>
-            <span class="yt-badge">YouTube upload pending</span>
-          `;
+      const isCanonActive = activeCamera === "canon";
+      grid.innerHTML = data.videos.map(v => buildVideoCardHtml(v, isCanonActive)).join("");
+    }
+
+    function renderGoProVideos(data) {
+      const featuredEl = document.getElementById("gopro-featured");
+      const gridEl = document.getElementById("gopro-grid");
+      const isGoProActive = activeCamera === "gopro";
+      const list = Array.isArray(data.videos) ? data.videos : [];
+      const featured = list.find(v => v.featured) || list[0];
+      const others = list.filter(v => v !== featured);
+      featuredEl.innerHTML = featured ? buildVideoCardHtml(featured, isGoProActive) : "";
+      gridEl.innerHTML = others.map(v => buildVideoCardHtml(v, isGoProActive)).join("");
+    }
+
+    function syncPanelIframes(panelEl, shouldLoad) {
+      if (!panelEl) return;
+      panelEl.querySelectorAll("iframe[data-src]").forEach(frame => {
+        const target = shouldLoad ? frame.dataset.src : "about:blank";
+        if (frame.getAttribute("src") !== target) {
+          frame.setAttribute("src", target);
         }
-        const boxHtml = `<div class="media-box ${ratioClass}">${mediaHtml}</div>`;
-        return `
-          <article class="card">
-            ${isVertical ? `<div class="reel-wrap">${boxHtml}</div>` : boxHtml}
-            <div class="card-body">
-              <h3 class="card-title">${v.title}</h3>
-              <p class="card-desc">${v.subtitle}</p>
-              <div class="card-meta">
-                <span>${v.resolution}</span>
-                <span>${v.duration}</span>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
+      });
+    }
+
+    function switchCamera(cam, updateHash = true) {
+      activeCamera = cam === "gopro" ? "gopro" : "canon";
+      const isCanon = activeCamera === "canon";
+      const tabCanon = document.getElementById("tab-canon");
+      const tabGoPro = document.getElementById("tab-gopro");
+      const panelCanon = document.getElementById("panel-canon");
+      const panelGoPro = document.getElementById("panel-gopro");
+      const tocCanon = document.getElementById("toc-canon");
+      const tocGoPro = document.getElementById("toc-gopro");
+
+      tabCanon.classList.toggle("active", isCanon);
+      tabGoPro.classList.toggle("active", !isCanon);
+      tabCanon.setAttribute("aria-selected", String(isCanon));
+      tabGoPro.setAttribute("aria-selected", String(!isCanon));
+
+      panelCanon.classList.toggle("active", isCanon);
+      panelGoPro.classList.toggle("active", !isCanon);
+      tocCanon.classList.toggle("active", isCanon);
+      tocGoPro.classList.toggle("active", !isCanon);
+
+      syncPanelIframes(panelCanon, isCanon);
+      syncPanelIframes(panelGoPro, !isCanon);
+
+      if (updateHash && location.hash !== "#" + activeCamera) {
+        history.replaceState(null, "", "#" + activeCamera);
+      }
+    }
+
+    function syncFromHash() {
+      const h = (location.hash || "").replace(/^#/, "");
+      const goproSections = new Set(["gopro", "gopro-specs", "gopro-videos", "gopro-comparison", "gopro-startrail"]);
+      const canonSections = new Set(["canon", "videos", "comparisons", "startrail", "meteors", "satellites"]);
+      if (goproSections.has(h)) {
+        switchCamera("gopro", false);
+        if (h !== "gopro") {
+          const el = document.getElementById(h);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      } else if (canonSections.has(h)) {
+        switchCamera("canon", false);
+        if (h !== "canon") {
+          const el = document.getElementById(h);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      } else {
+        switchCamera("canon", false);
+      }
     }
 
     async function loadVideos() {
@@ -826,6 +1193,18 @@
         if (!res.ok) return;
         const data = await res.json();
         if (data && Array.isArray(data.videos)) renderVideos(data);
+      } catch (_) {
+        // Fallback already rendered inline
+      }
+    }
+
+    async function loadGoProVideos() {
+      renderGoProVideos(DEFAULT_GOPRO_VIDEOS);
+      try {
+        const res = await fetch("./gopro_videos.json", { cache: "no-cache" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && Array.isArray(data.videos)) renderGoProVideos(data);
       } catch (_) {
         // Fallback already rendered inline
       }
@@ -1156,7 +1535,10 @@
       }
     });
 
+    window.addEventListener("hashchange", syncFromHash);
+    syncFromHash();
     loadVideos();
+    loadGoProVideos();
     renderMeteors();
     loadSatellites();
     initComparisons();

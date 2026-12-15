@@ -1,0 +1,60 @@
+{
+  "videos": [
+    {
+      "id": "gopro-night-to-sunrise-labeled",
+      "featured": true,
+      "title": "GoPro Labeled Night to Sunrise Master",
+      "subtitle": "Full-night wide-field GoPro HERO10 Black timelapse over Hyderabad, plate-solved and labeled for bright winter stars, Jupiter, constellations, tracked aircraft/satellite passes, and a graded 4:3 sunrise finale.",
+      "duration": "1:23 (2,491 frames)",
+      "resolution": "2048×1536 • 30 fps",
+      "local_file": "geminids_night_to_sunrise_labeled.mp4",
+      "poster": "assets/gopro/thumbs/poster_gopro_night_to_sunrise_labeled.jpg",
+      "aspect": "4/3",
+      "youtube_url": "https://youtu.be/RqGlxMHhE1E"
+    },
+    {
+      "id": "gopro-timelapse-labeled",
+      "title": "GoPro Labeled Night Timelapse (Wide Sky)",
+      "subtitle": "Wide-field winter sky plate-solved to 0.30 px RMS with timed callouts for Sirius, Canopus, Rigel, Procyon, Betelgeuse, Capella, Aldebaran, Jupiter, and tracked passes.",
+      "duration": "0:54 (1,629 frames)",
+      "resolution": "2048×1536 • 30 fps",
+      "local_file": "geminids_timelapse_labeled.mp4",
+      "poster": "assets/gopro/thumbs/poster_gopro_timelapse_labeled.jpg",
+      "aspect": "4/3",
+      "youtube_url": "https://youtu.be/AiIeA6uZx3Q"
+    },
+    {
+      "id": "gopro-timelapse-clean",
+      "title": "GoPro Clean Night Timelapse (Unlabeled)",
+      "subtitle": "Unobstructed wide-sky GoPro HERO10 Black night timelapse watching Orion, Canis Major, Gemini, and Taurus drift toward pre-dawn twilight.",
+      "duration": "0:54 (1,629 frames)",
+      "resolution": "2048×1536 • 30 fps",
+      "local_file": "geminids_timelapse.mp4",
+      "poster": "assets/gopro/thumbs/poster_gopro_timelapse_clean.jpg",
+      "aspect": "4/3",
+      "youtube_url": "https://youtu.be/m2ZB1bn3smE"
+    },
+    {
+      "id": "gopro-startrail-video",
+      "title": "GoPro Cumulative Star-Trail Build",
+      "subtitle": "Progressive 4:3 GoPro HERO10 Black star-trail evolution across the peak night, tracing sidereal arcs across the wide-angle field.",
+      "duration": "0:53 (1,597 frames)",
+      "resolution": "2048×1536 • 30 fps",
+      "local_file": "geminids_startrail_video.mp4",
+      "poster": "assets/gopro/thumbs/poster_gopro_startrail_video.jpg",
+      "aspect": "4/3",
+      "youtube_url": "https://youtu.be/A62RlC5gy7o"
+    },
+    {
+      "id": "gopro-sunrise-graded",
+      "title": "GoPro Graded 4:3 Sunrise Timelapse",
+      "subtitle": "Exposure-graded 4:3 GoPro sunrise timelapse over Hyderabad closing the overnight Geminids session from blue hour into golden dawn.",
+      "duration": "0:30 (907 frames)",
+      "resolution": "2048×1536 • 30 fps",
+      "local_file": "sunrise_timelapse_graded.mp4",
+      "poster": "assets/gopro/thumbs/poster_gopro_sunrise_graded.jpg",
+      "aspect": "4/3",
+      "youtube_url": "https://youtu.be/81cUwVvDvoo"
+    }
+  ]
+}

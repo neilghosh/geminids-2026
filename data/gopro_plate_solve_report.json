@@ -1,0 +1,118 @@
+{
+  "camera": "GoPro HERO10 Black (Wide FOV Night Photo)",
+  "session": "13\u201314 December 2026",
+  "observer": {
+    "city": "Hyderabad, India",
+    "lat_deg": 17.47,
+    "lon_deg": 78.31,
+    "timezone": "IST (+05:30)"
+  },
+  "frames_range": "G0111748.JPG to G0111782.JPG",
+  "frame_count": 35,
+  "reference_frame": "G0111765.JPG",
+  "reference_ist": "2026-12-13 22:36:53",
+  "camera_model": {
+    "az0_deg": 91.859,
+    "el0_deg": 38.233,
+    "roll_deg": -3.681,
+    "focal_px": 1228.97,
+    "k1": 0.05867,
+    "cx": 1384.7,
+    "cy": 1027.23,
+    "matched_count": 41,
+    "median_err_px": 0.22,
+    "rms_err_px": 0.299
+  },
+  "stars": [
+    {
+      "name": "Sirius",
+      "constellation": "CMa",
+      "mag": -1.46,
+      "err_px": 0.28
+    },
+    {
+      "name": "Capella",
+      "constellation": "Aur",
+      "mag": 0.08,
+      "err_px": 0.06
+    },
+    {
+      "name": "Rigel",
+      "constellation": "Ori",
+      "mag": 0.13,
+      "err_px": 0.24
+    },
+    {
+      "name": "Procyon",
+      "constellation": "CMi",
+      "mag": 0.34,
+      "err_px": 0.32
+    },
+    {
+      "name": "Betelgeuse",
+      "constellation": "Ori",
+      "mag": 0.42,
+      "err_px": 0.08
+    },
+    {
+      "name": "Aldebaran",
+      "constellation": "Tau",
+      "mag": 0.86,
+      "err_px": 0.19
+    },
+    {
+      "name": "Pollux",
+      "constellation": "Gem",
+      "mag": 1.14,
+      "err_px": 0.19
+    },
+    {
+      "name": "Adhara",
+      "constellation": "CMa",
+      "mag": 1.5,
+      "err_px": 77.96
+    },
+    {
+      "name": "Castor",
+      "constellation": "Gem",
+      "mag": 1.58,
+      "err_px": 0.03
+    },
+    {
+      "name": "Bellatrix",
+      "constellation": "Ori",
+      "mag": 1.64,
+      "err_px": 0.34
+    },
+    {
+      "name": "Elnath",
+      "constellation": "Tau",
+      "mag": 1.65,
+      "err_px": 0.48
+    },
+    {
+      "name": "Alnilam",
+      "constellation": "Ori",
+      "mag": 1.69,
+      "err_px": 0.16
+    },
+    {
+      "name": "Alnitak",
+      "constellation": "Ori",
+      "mag": 1.77,
+      "err_px": 0.11
+    },
+    {
+      "name": "Wezen",
+      "constellation": "CMa",
+      "mag": 1.84,
+      "err_px": 0.46
+    },
+    {
+      "name": "Menkalinan",
+      "constellation": "Aur",
+      "mag": 1.9,
+      "err_px": 0.29
+    }
+  ]
+}
