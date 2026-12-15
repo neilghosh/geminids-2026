@@ -27,6 +27,7 @@
       color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
+      overflow-x: clip;
     }
     a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
@@ -120,17 +121,17 @@
     /* Grids & Cards */
     .grid-videos {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
       gap: 22px;
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
       gap: 22px;
     }
     .grid-meteors {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
       gap: 18px;
     }
     .card {
@@ -168,11 +169,10 @@
     }
     .media-box.ratio-3-2 { aspect-ratio: 3 / 2; }
     .media-box.ratio-9-16 {
+      width: min(270px, 76vw);
       aspect-ratio: 9 / 16;
-      max-height: 440px;
+      max-height: 480px;
       margin: 0 auto;
-      width: auto;
-      max-width: 100%;
     }
     .reel-wrap {
       background: #03050a;
@@ -390,8 +390,23 @@
       gap: 12px;
     }
     @media (max-width: 600px) {
+      .wrap { padding: 16px 14px 56px; }
       .grid-2, .grid-videos, .grid-meteors { grid-template-columns: 1fr; }
-      .hero { padding: 22px 18px; }
+      .hero { padding: 20px 16px; }
+      .card-meta { flex-wrap: wrap; }
+      nav.toc a, .btn { padding: 8px 12px; }
+      .compare-pill {
+        font-size: 0.68rem;
+        padding: 3px 8px;
+        top: 8px;
+        max-width: 44%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .compare-pill.left { left: 8px; }
+      .compare-pill.right { right: 8px; }
+      .compare-knob { width: 34px; height: 34px; font-size: 12px; }
     }
   </style>
 </head>
